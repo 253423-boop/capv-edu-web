@@ -1,0 +1,17 @@
+# Sensitive runtime configuration
+backend/.env*
+
+# Build artifacts and local tooling
+backend/target/
+frontend/.vercel/
+**/.idea/
+**/.vscode/
+*.iml
+*.zip
+
+# Runtime files
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/uploads-test/
+backend/logs/
+.DS_Store

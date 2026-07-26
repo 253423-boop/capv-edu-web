@@ -1,0 +1,11 @@
+﻿<section class="stack">
+<header class="page-header">
+  <div class="page-header-copy"><h1>Comprobantes</h1><p>Revisa pagos pendientes y registra una decisión.</p></div>
+
+</header>
+<div id="view-alert" aria-live="polite"></div>
+<md-outlined-card class="card transfer-summary"><div class="transfer-summary-copy"><h2>Datos de transferencia</h2><p>Información que verán los estudiantes al realizar una compra.</p><dl id="transfer-data-summary" class="transfer-data-summary" aria-live="polite"><div><dt>Estado</dt><dd>Cargando datos bancarios...</dd></div></dl></div><md-outlined-button id="edit-transfer-data" type="button">Editar datos bancarios</md-outlined-button></md-outlined-card>
+<div class="toolbar proof-toolbar"><md-outlined-select class="select proof-filter" id="proof-filter" label="Estado"><md-select-option value=""><div slot="headline">Todos</div></md-select-option><md-select-option value="pendiente"><div slot="headline">Pendiente</div></md-select-option><md-select-option value="aprobado"><div slot="headline">Aprobado</div></md-select-option><md-select-option value="rechazado"><div slot="headline">Rechazado</div></md-select-option></md-outlined-select></div>
+<div class="table-wrap proof-table-wrap"><table class="table-responsive proof-table"><thead><tr><th>Comprobante</th><th>Archivo</th><th>Tamaño</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="proof-table-body" aria-busy="true"></tbody></table></div>
+<md-outlined-card class="empty-state card" id="proof-empty" hidden><h2>Sin comprobantes</h2><p>No hay registros para el filtro actual.</p></md-outlined-card>
+</section>

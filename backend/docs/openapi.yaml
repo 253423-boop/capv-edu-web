@@ -1,0 +1,2994 @@
+openapi: 3.1.0
+info:
+  title: CAPV EDU Web API
+  version: 1.0.0
+  description: Contrato backend para CAPV EDU Web. Terminología homologada a estudiante y docente.
+servers:
+- url: http://localhost:8080/api/v1
+  description: Local
+- url: https://api.example.com/api/v1
+  description: AWS
+tags:
+- name: Salud
+- name: Autenticación
+- name: Usuarios
+- name: Estudiantes
+- name: Docentes
+- name: Académico
+- name: Paquetes y pagos
+- name: Reservas y sesiones
+- name: Calificaciones
+- name: Reportes
+paths:
+  /health:
+    get:
+      tags:
+      - Salud
+      summary: Comprobar disponibilidad de la API
+      operationId: health_health
+      responses:
+        '200':
+          description: API disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /health/live:
+    get:
+      tags:
+      - Salud
+      summary: Comprobar disponibilidad de la API
+      operationId: health_health_live
+      responses:
+        '200':
+          description: API disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /health/ready:
+    get:
+      tags:
+      - Salud
+      summary: Comprobar disponibilidad de la API
+      operationId: health_health_ready
+      responses:
+        '200':
+          description: API disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /auth/login:
+    post:
+      tags:
+      - Autenticación
+      summary: Iniciar sesión
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Sesión iniciada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /auth/registro:
+    post:
+      tags:
+      - Autenticación
+      summary: Registrar públicamente una cuenta de estudiante
+      operationId: registerStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterStudentRequest'
+      responses:
+        '201':
+          description: Cuenta creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+  /auth/recuperar-contrasena:
+    post:
+      tags:
+      - Autenticación
+      summary: Solicitar recuperación de contraseña
+      operationId: recoverPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - correo
+              properties:
+                correo:
+                  type: string
+                  format: email
+      responses:
+        '202':
+          description: Solicitud aceptada
+        '422':
+          $ref: '#/components/responses/Validation'
+  /auth/refresh:
+    post:
+      tags:
+      - Autenticación
+      summary: Renovar token de acceso
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        '200':
+          description: Token renovado
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/logout:
+    post:
+      tags:
+      - Autenticación
+      summary: Cerrar sesión y revocar refresh token
+      operationId: logout
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: Sesión cerrada
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /usuarios/me:
+    get:
+      tags:
+      - Usuarios
+      summary: Consultar perfil autenticado
+      description: 'Implementación asignada a IM02. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op001_get_usuarios_me
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM02
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    patch:
+      tags:
+      - Usuarios
+      summary: Actualizar perfil propio
+      description: 'Implementación asignada a IM02. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op002_patch_usuarios_me
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM02
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /usuarios/me/historial:
+    get:
+      tags:
+      - Usuarios
+      summary: Consultar historial de actividad propio
+      description: 'Implementación asignada a IM08. Roles: ESTUDIANTE,DOCENTE.'
+      operationId: op003_get_usuarios_me_historial
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM08
+      x-authorized-roles:
+      - ESTUDIANTE
+      - DOCENTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /usuarios/{id}/estado:
+    patch:
+      tags:
+      - Usuarios
+      summary: Activar o desactivar una cuenta
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op004_patch_usuarios_id_estado
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /usuarios/{id}:
+    delete:
+      tags:
+      - Usuarios
+      summary: Aplicar baja lógica a una cuenta
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op005_delete_usuarios_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /estudiantes:
+    get:
+      tags:
+      - Estudiantes
+      summary: Listar estudiantes con filtros y paginación
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op006_get_estudiantes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /estudiantes/{id}:
+    get:
+      tags:
+      - Estudiantes
+      summary: Consultar detalle de estudiante
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op007_get_estudiantes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /estudiantes/me/compra-actual:
+    get:
+      tags:
+      - Estudiantes
+      summary: Consultar compra actual del estudiante
+      description: 'Implementación asignada a IM05. Roles: ESTUDIANTE.'
+      operationId: op008_get_estudiantes_me_compra_actual
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /estudiantes/me/compras:
+    get:
+      tags:
+      - Estudiantes
+      summary: Consultar compras del estudiante
+      description: 'Implementación asignada a IM05. Roles: ESTUDIANTE.'
+      operationId: op009_get_estudiantes_me_compras
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /estudiantes/me/comprobantes:
+    get:
+      tags:
+      - Estudiantes
+      summary: Consultar comprobantes del estudiante
+      description: 'Implementación asignada a IM05. Roles: ESTUDIANTE.'
+      operationId: op010_get_estudiantes_me_comprobantes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /docentes:
+    get:
+      tags:
+      - Docentes
+      summary: Listar docentes con materias, niveles y promedio
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op011_get_docentes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Docentes
+      summary: Registrar una cuenta de docente
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op012_post_docentes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /docentes/{id}:
+    get:
+      tags:
+      - Docentes
+      summary: Consultar detalle de docente
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op013_get_docentes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    patch:
+      tags:
+      - Docentes
+      summary: Actualizar datos y asignaciones del docente
+      description: 'Implementación asignada a IM04. Roles: ADMINISTRADOR.'
+      operationId: op014_patch_docentes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM04
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /docentes/me/disponibilidades:
+    get:
+      tags:
+      - Docentes
+      summary: Consultar disponibilidades propias
+      description: 'Implementación asignada a IM06. Roles: DOCENTE.'
+      operationId: op015_get_docentes_me_disponibilidades
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - DOCENTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Docentes
+      summary: Publicar una disponibilidad futura
+      description: 'Implementación asignada a IM06. Roles: DOCENTE.'
+      operationId: op016_post_docentes_me_disponibilidades
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - DOCENTE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /docentes/me/disponibilidades/{id}:
+    delete:
+      tags:
+      - Docentes
+      summary: Eliminar una disponibilidad libre
+      description: 'Implementación asignada a IM06. Roles: DOCENTE.'
+      operationId: op017_delete_docentes_me_disponibilidades_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - DOCENTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /docentes/me/clase-actual:
+    get:
+      tags:
+      - Docentes
+      summary: Consultar la clase que puede controlarse
+      description: 'Implementación asignada a IM07. Roles: DOCENTE.'
+      operationId: op018_get_docentes_me_clase_actual
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - DOCENTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /niveles:
+    get:
+      tags:
+      - Académico
+      summary: Listar niveles académicos
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op019_get_niveles
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Académico
+      summary: Crear nivel académico
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR.'
+      operationId: op020_post_niveles
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /niveles/{id}:
+    delete:
+      tags:
+      - Académico
+      summary: Dar de baja lógica a un nivel no utilizado
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR.'
+      operationId: op021_delete_niveles_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /materias:
+    get:
+      tags:
+      - Académico
+      summary: Listar materias y niveles asociados
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op022_get_materias
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Académico
+      summary: Crear materia y asignarla a niveles
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR.'
+      operationId: op023_post_materias
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /materias/{id}/niveles:
+    put:
+      tags:
+      - Académico
+      summary: Reemplazar niveles asociados a una materia
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR.'
+      operationId: op024_put_materias_id_niveles
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /materias/{id}:
+    delete:
+      tags:
+      - Académico
+      summary: Dar de baja lógica a una materia
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR.'
+      operationId: op025_delete_materias_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /paquetes:
+    get:
+      tags:
+      - Paquetes y pagos
+      summary: Listar paquetes disponibles
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op026_get_paquetes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Paquetes y pagos
+      summary: Crear paquete
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op027_post_paquetes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /paquetes/{id}:
+    patch:
+      tags:
+      - Paquetes y pagos
+      summary: Actualizar paquete
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op028_patch_paquetes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+    delete:
+      tags:
+      - Paquetes y pagos
+      summary: Aplicar baja lógica a paquete
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op030_delete_paquetes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /paquetes/{id}/estado:
+    patch:
+      tags:
+      - Paquetes y pagos
+      summary: Activar o desactivar paquete
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op029_patch_paquetes_id_estado
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /paquetes/{id}/seleccion:
+    post:
+      tags:
+      - Paquetes y pagos
+      summary: Crear compra pendiente de un paquete
+      description: 'Implementación asignada a IM05. Roles: ESTUDIANTE.'
+      operationId: op031_post_paquetes_id_seleccion
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ESTUDIANTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /datos-transferencia:
+    get:
+      tags:
+      - Paquetes y pagos
+      summary: Consultar datos vigentes para transferencia
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op032_get_datos_transferencia
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    put:
+      tags:
+      - Paquetes y pagos
+      summary: Actualizar datos de transferencia
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op033_put_datos_transferencia
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /comprobantes:
+    get:
+      tags:
+      - Paquetes y pagos
+      summary: Listar comprobantes para revisión
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op034_get_comprobantes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Paquetes y pagos
+      summary: Cargar comprobante JPG o PNG
+      description: 'Implementación asignada a IM05. Roles: ESTUDIANTE.'
+      operationId: op035_post_comprobantes
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ESTUDIANTE
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - compraId
+              - archivo
+              properties:
+                compraId:
+                  type: integer
+                  format: int64
+                archivo:
+                  type: string
+                  format: binary
+  /comprobantes/{id}:
+    get:
+      tags:
+      - Paquetes y pagos
+      summary: Consultar metadatos de comprobante
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op036_get_comprobantes_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /comprobantes/{id}/revision:
+    patch:
+      tags:
+      - Paquetes y pagos
+      summary: Aprobar o rechazar comprobante
+      description: 'Implementación asignada a IM05. Roles: ADMINISTRADOR.'
+      operationId: op037_patch_comprobantes_id_revision
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM05
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /disponibilidades:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Buscar bloques libres por nivel, materia, docente y fecha
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR,ESTUDIANTE.'
+      operationId: op038_get_disponibilidades
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Reservas y sesiones
+      summary: Crear disponibilidad en nombre de un docente
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR.'
+      operationId: op039_post_disponibilidades
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /disponibilidades/{id}:
+    delete:
+      tags:
+      - Reservas y sesiones
+      summary: Eliminar disponibilidad libre
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR.'
+      operationId: op040_delete_disponibilidades_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /reservas:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Listar todas las reservas
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR.'
+      operationId: op041_get_reservas
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Reservas y sesiones
+      summary: Solicitar reserva y bloquear disponibilidad
+      description: 'Implementación asignada a IM06. Roles: ESTUDIANTE.'
+      operationId: op043_post_reservas
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ESTUDIANTE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /reservas/me:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Listar reservas del usuario autenticado
+      description: 'Implementación asignada a IM06. Roles: DOCENTE,ESTUDIANTE.'
+      operationId: op042_get_reservas_me
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reservas/{id}:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Consultar detalle de reserva
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op044_get_reservas_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reservas/{id}/estado:
+    patch:
+      tags:
+      - Reservas y sesiones
+      summary: Aceptar, rechazar o cancelar una reserva
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op045_patch_reservas_id_estado
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /sesiones:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Listar sesiones con filtros
+      description: 'Implementación asignada a IM06. Roles: ADMINISTRADOR.'
+      operationId: op046_get_sesiones
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM06
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /sesiones/me:
+    get:
+      tags:
+      - Reservas y sesiones
+      summary: Listar sesiones propias
+      description: 'Implementación asignada a IM07. Roles: DOCENTE,ESTUDIANTE.'
+      operationId: op047_get_sesiones_me
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /sesiones/reserva/{id}/iniciar:
+    post:
+      tags:
+      - Reservas y sesiones
+      summary: Iniciar clase de una reserva aceptada
+      description: 'Implementación asignada a IM07. Roles: DOCENTE.'
+      operationId: op048_post_sesiones_reserva_id_iniciar
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - DOCENTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /sesiones/reserva/{id}/finalizar:
+    post:
+      tags:
+      - Reservas y sesiones
+      summary: Finalizar clase en curso y descontar crédito
+      description: 'Implementación asignada a IM07. Roles: DOCENTE.'
+      operationId: op049_post_sesiones_reserva_id_finalizar
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - DOCENTE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /calificaciones:
+    get:
+      tags:
+      - Calificaciones
+      summary: Listar calificaciones globales
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op050_get_calificaciones
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    post:
+      tags:
+      - Calificaciones
+      summary: Calificar una sesión completada
+      description: 'Implementación asignada a IM07. Roles: ESTUDIANTE.'
+      operationId: op052_post_calificaciones
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ESTUDIANTE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /calificaciones/me:
+    get:
+      tags:
+      - Calificaciones
+      summary: Listar calificaciones propias
+      description: 'Implementación asignada a IM07. Roles: DOCENTE,ESTUDIANTE.'
+      operationId: op051_get_calificaciones_me
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/dashboard:
+    get:
+      tags:
+      - Reportes
+      summary: Obtener métricas del dashboard según rol
+      description: 'Implementación asignada a IM03. Roles: ADMINISTRADOR,DOCENTE,ESTUDIANTE.'
+      operationId: op053_get_reportes_dashboard
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM03
+      x-authorized-roles:
+      - ADMINISTRADOR
+      - DOCENTE
+      - ESTUDIANTE
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/operativos:
+    get:
+      tags:
+      - Reportes
+      summary: Obtener resumen operativo administrativo
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op054_get_reportes_operativos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/demanda-materia:
+    get:
+      tags:
+      - Reportes
+      summary: Demanda por materia
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op055_get_reportes_demanda_materia
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/demanda-nivel:
+    get:
+      tags:
+      - Reportes
+      summary: Demanda por nivel
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op056_get_reportes_demanda_nivel
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/horarios-solicitados:
+    get:
+      tags:
+      - Reportes
+      summary: Horarios más solicitados
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op057_get_reportes_horarios_solicitados
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/sesiones-docente:
+    get:
+      tags:
+      - Reportes
+      summary: Sesiones completadas por docente
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op058_get_reportes_sesiones_docente
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/docentes-calificados:
+    get:
+      tags:
+      - Reportes
+      summary: Docentes mejor calificados
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op059_get_reportes_docentes_calificados
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/paquetes-seleccionados:
+    get:
+      tags:
+      - Reportes
+      summary: Paquetes más seleccionados
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op060_get_reportes_paquetes_seleccionados
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/comprobantes-estado:
+    get:
+      tags:
+      - Reportes
+      summary: Comprobantes por estado
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op061_get_reportes_comprobantes_estado
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/reservas-estado:
+    get:
+      tags:
+      - Reportes
+      summary: Reservas por estado
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op062_get_reportes_reservas_estado
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+  /reportes/sesiones-periodo:
+    get:
+      tags:
+      - Reportes
+      summary: Sesiones por periodo
+      description: 'Implementación asignada a IM07. Roles: ADMINISTRADOR.'
+      operationId: op063_get_reportes_sesiones_periodo
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Validation'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+      x-implementation-module: IM07
+      x-authorized-roles:
+      - ADMINISTRADOR
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ApiResponse:
+      type: object
+      required:
+      - success
+      - code
+      - message
+      - requestId
+      - timestamp
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data: {}
+        errors:
+          type: object
+          additionalProperties: true
+        requestId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    LoginRequest:
+      type: object
+      required:
+      - correo
+      - contrasena
+      properties:
+        correo:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          minLength: 8
+    RegisterStudentRequest:
+      type: object
+      required:
+      - nombreCompleto
+      - correo
+      - contrasena
+      properties:
+        nombreCompleto:
+          type: string
+          minLength: 2
+          maxLength: 150
+        correo:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          minLength: 8
+    TokenResponse:
+      type: object
+      properties:
+        tokenType:
+          type: string
+          const: Bearer
+        accessToken:
+          type: string
+        expiresInSeconds:
+          type: integer
+        refreshToken:
+          type: string
+        usuario:
+          $ref: '#/components/schemas/UserPrincipal'
+    UserPrincipal:
+      type: object
+      required:
+      - userId
+      - email
+      - displayName
+      - role
+      properties:
+        userId:
+          type: integer
+          format: int64
+        email:
+          type: string
+          format: email
+        displayName:
+          type: string
+        role:
+          type: string
+          enum:
+          - ADMINISTRADOR
+          - DOCENTE
+          - ESTUDIANTE
+    ErrorResponse:
+      allOf:
+      - $ref: '#/components/schemas/ApiResponse'
+  responses:
+    Unauthorized:
+      description: Token ausente, inválido o expirado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Rol sin permiso
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Validation:
+      description: Validación de campos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Conflicto con regla de negocio
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotImplemented:
+      description: Contrato definido; módulo pendiente
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

@@ -1,0 +1,665 @@
+<!DOCTYPE html><html><head><title></title><meta charset="utf-8"><style>* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+		'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+	line-height: 1.6;
+	font-size: 0.6875em; /* 11 pt */
+	color: #111;
+	margin: 0;
+}
+
+body > :first-child {
+	padding-top: 0;
+	margin-top: 0;
+}
+
+body > :last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	padding: 0.5em 0 0.25em;
+}
+
+h5,
+h6 {
+	padding: 0;
+}
+
+h5 {
+	font-size: 1em;
+}
+
+h6 {
+	font-size: 0.875em;
+	text-transform: uppercase;
+}
+
+p {
+	margin: 0.25em 0 1em;
+}
+
+blockquote {
+	margin: 0.5em 0 1em;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	border-left: 4px solid gainsboro;
+	font-style: italic;
+}
+
+ul,
+ol {
+	margin: 0;
+	margin-left: 1em;
+	padding: 0 1.5em 0.5em;
+}
+
+pre {
+	white-space: pre-wrap;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code,
+p code,
+li code,
+pre code {
+	background-color: #f8f8f8;
+	padding: 0.1em 0.375em;
+	border: 1px solid #f8f8f8;
+	border-radius: 0.25em;
+	font-family: monospace;
+	font-size: 1.2em;
+}
+
+pre code {
+	display: block;
+	padding: 0.5em;
+}
+
+.page-break {
+	page-break-after: always;
+}
+
+img {
+	max-width: 100%;
+	margin: 1em 0;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	display: block;
+	margin: 0 0 1em;
+	width: 100%;
+	overflow: auto;
+}
+
+table th,
+table td {
+	padding: 0.5em 1em;
+	border: 1px solid gainsboro;
+}
+
+table th {
+	font-weight: 600;
+}
+
+table tr {
+	background-color: white;
+	border-top: 1px solid gainsboro;
+}
+
+table tr:nth-child(2n) {
+	background-color: whitesmoke;
+}
+/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\md-to-pdf\markdown.css*/</style><style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\highlight.js\styles\github.css*/</style></head>
+	<body class="">
+		<h1 id="capv-edu-documento-tecnico-de-base-de-datos">CAPV EDU: Documento Tecnico de Base de Datos</h1>
+<h2 id="indice">Indice</h2>
+<ol>
+<li>Introduccion y arquitectura</li>
+<li>Archivos SQL y orden</li>
+<li>Tablas y relaciones</li>
+<li>Integridad, indices, vistas y triggers</li>
+<li>Normalizacion y seguridad</li>
+<li>Conexion con backend</li>
+<li>AWS verificable</li>
+<li>Flujo de datos</li>
+<li>Limites comprobables</li>
+<li>Glosario</li>
+<li>50 preguntas tecnicas</li>
+</ol>
+<h2 id="1-introduccion-y-arquitectura">1. Introduccion y arquitectura</h2>
+<p>La base de datos definida para CAPV EDU es MySQL 8.x/Amazon RDS for MySQL, usa InnoDB, <code>utf8mb4</code>, colacion <code>utf8mb4_0900_ai_ci</code> y UTC. La base se llama <code>capv_edu</code>. Un sistema relacional guarda entidades en tablas y las conecta mediante llaves foraneas (FK), evitando duplicar datos y protegiendo relaciones.</p>
+<pre><code class="hljs text">ROLES -&gt; USUARIOS -&gt; ESTUDIANTES/DOCENTES
+MATERIAS &lt;-&gt; MATERIA_NIVEL &lt;-&gt; NIVELES_ACADEMICOS
+DOCENTES &lt;-&gt; DOCENTE_MATERIA_NIVEL -&gt; DISPONIBILIDADES_DOCENTE -&gt; CLASES
+ESTUDIANTES -&gt; COMPRAS -&gt; SALDOS_SESION -&gt; CLASES/MOVIMIENTOS_SALDO
+COMPRAS -&gt; COMPROBANTES_PAGO
+CLASES -&gt; CONTROLES_CLASE/CALIFICACIONES
+</code></pre>
+<h2 id="2-archivos-sql-y-orden-de-ejecucion">2. Archivos SQL y orden de ejecucion</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Proposito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data_base/01_estructura.sql</code></td>
+<td>Recrea esquema: elimina vistas/triggers/tablas y crea estructura, restricciones, triggers y vistas.</td>
+</tr>
+<tr>
+<td><code>data_base/02_datos_demo.sql</code></td>
+<td>Trunca tablas y carga datos demo; es destructivo.</td>
+</tr>
+<tr>
+<td><code>data_base/03_url_sesion_clases.sql</code></td>
+<td>Agrega condicionalmente <code>CLASES.url_sesion</code>; un rebuild actual ya contiene la columna.</td>
+</tr>
+<tr>
+<td><code>data_base/TUTORIAL-LOCAL.md</code></td>
+<td>Guia local.</td>
+</tr>
+<tr>
+<td><code>data_base/TUTORIAL-AWS.md</code></td>
+<td>Guia y recomendaciones AWS/RDS.</td>
+</tr>
+</tbody></table>
+<p>Las tablas usan PK <code>BIGINT UNSIGNED AUTO_INCREMENT</code> e InnoDB. No se encontro Flyway, Liquibase ni otro motor de migraciones.</p>
+<h2 id="3-diccionario-resumido-de-tablas">3. Diccionario resumido de tablas</h2>
+<h3 id="identidad">Identidad</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Proposito, columnas clave y cardinalidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ROLES</code></td>
+<td>Catalogo de roles: <code>codigo</code> unico, nombre, activo. Un rol 1:N usuarios.</td>
+</tr>
+<tr>
+<td><code>USUARIOS</code></td>
+<td>Cuenta comun: <code>rol_id</code>, nombre, correo, <code>correo_normalizado</code> generado unico, hash, estado, baja logica. Un usuario 0..1 estudiante o docente.</td>
+</tr>
+<tr>
+<td><code>ESTUDIANTES</code></td>
+<td>Perfil de estudiante con <code>usuario_id</code> unico. Estudiante 1:N compras, clases, recibos y calificaciones.</td>
+</tr>
+<tr>
+<td><code>DOCENTES</code></td>
+<td>Perfil docente con <code>usuario_id</code> unico, estudio y biografia. Docente 1:N asignaciones/calificaciones.</td>
+</tr>
+</tbody></table>
+<h3 id="catalogo-academico">Catalogo academico</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Proposito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NIVELES_ACADEMICOS</code></td>
+<td>Nivel, descripcion, activo, baja logica y nombre activo normalizado unico.</td>
+</tr>
+<tr>
+<td><code>MATERIAS</code></td>
+<td>Materia, descripcion, activa y nombre activo normalizado unico.</td>
+</tr>
+<tr>
+<td><code>MATERIA_NIVEL</code></td>
+<td>Tabla puente N:M entre materia y nivel; UQ <code>(materia_id,nivel_academico_id)</code>.</td>
+</tr>
+<tr>
+<td><code>DOCENTE_MATERIA_NIVEL</code></td>
+<td>Tabla puente que asigna una competencia materia-nivel a docente; UQ <code>(docente_id,materia_nivel_id)</code>.</td>
+</tr>
+</tbody></table>
+<h3 id="comercial-y-pagos">Comercial y pagos</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Proposito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PAQUETES</code></td>
+<td>Oferta: sesiones, duracion, precio, activo y baja logica.</td>
+</tr>
+<tr>
+<td><code>DATOS_TRANSFERENCIA</code></td>
+<td>Banco, beneficiario, CLABE, cuenta y vigencia; restriccion generada permite un dato vigente.</td>
+</tr>
+<tr>
+<td><code>COMPRAS</code></td>
+<td>Paquete elegido por estudiante; conserva snapshots de nombre, sesiones, duracion y precio historicos.</td>
+</tr>
+<tr>
+<td><code>COMPROBANTES_PAGO</code></td>
+<td>Metadata de archivo: storage key, MIME, tamano, estado y revision. Un comprobante en revision por compra.</td>
+</tr>
+<tr>
+<td><code>SALDOS_SESION</code></td>
+<td>Creditos de una compra; disponible es columna generada <code>asignadas-consumidas</code>.</td>
+</tr>
+</tbody></table>
+<h3 id="horarios-clases-y-calificaciones">Horarios, clases y calificaciones</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Proposito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DISPONIBILIDADES_DOCENTE</code></td>
+<td>Bloque UTC para competencia docente, inicio/fin/estado.</td>
+</tr>
+<tr>
+<td><code>CLASES</code></td>
+<td>Reserva/sesion: estudiante, saldo, disponibilidad, competencia, fechas, estado, URL y notas.</td>
+</tr>
+<tr>
+<td><code>CONTROLES_CLASE</code></td>
+<td>Inicio/final de una clase; UQ <code>clase_id</code>.</td>
+</tr>
+<tr>
+<td><code>MOVIMIENTOS_SALDO</code></td>
+<td>Movimientos de credito, incluyendo consumo por clase.</td>
+</tr>
+<tr>
+<td><code>CALIFICACIONES</code></td>
+<td>Puntuacion 1..5/comentario para una clase; UQ <code>clase_id</code>.</td>
+</tr>
+</tbody></table>
+<h3 id="seguridad-y-auditoria">Seguridad y auditoria</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Proposito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>REFRESH_TOKENS</code></td>
+<td>Hash, expiracion, revocacion, IP y user-agent.</td>
+</tr>
+<tr>
+<td><code>PASSWORD_RESET_TOKENS</code></td>
+<td>Hash y uso/expiracion de recuperacion.</td>
+</tr>
+<tr>
+<td><code>HISTORIAL_ESTADOS</code></td>
+<td>Historial polimorfico por entidad/id; actor con FK.</td>
+</tr>
+<tr>
+<td><code>AUDITORIA</code></td>
+<td>Evento con request ID, actor, entidad, resultado, IP y JSON detalle.</td>
+</tr>
+</tbody></table>
+<p>Fuente principal: <code>data_base/01_estructura.sql:86-708</code>.</p>
+<h2 id="4-relaciones-y-cardinalidades">4. Relaciones y cardinalidades</h2>
+<pre><code class="hljs text">ROLES 1--N USUARIOS
+USUARIOS 1--0..1 ESTUDIANTES
+USUARIOS 1--0..1 DOCENTES
+MATERIAS N--M NIVELES_ACADEMICOS (MATERIA_NIVEL)
+DOCENTES N--M MATERIA_NIVEL (DOCENTE_MATERIA_NIVEL)
+ESTUDIANTES 1--N COMPRAS  N--1 PAQUETES
+COMPRAS 1--0..1 SALDOS_SESION
+COMPRAS 1--N COMPROBANTES_PAGO
+SALDOS_SESION 1--N CLASES
+DISPONIBILIDADES_DOCENTE 1--N CLASES historicas
+CLASES 1--0..1 CONTROLES_CLASE y 1--0..1 CALIFICACIONES
+</code></pre>
+<p>Las FK son principalmente <code>RESTRICT</code>; esto impide borrar un padre que conserva registros relacionados.</p>
+<h2 id="5-integridad-e-indices">5. Integridad e indices</h2>
+<h3 id="restricciones">Restricciones</h3>
+<ul>
+<li><code>CHECK</code>: estado de usuario, compra, recibo y clase; precios/sesiones; CLABE de 18 digitos; puntuacion 1..5; inicio menor que fin.</li>
+<li><code>UNIQUE</code>: correo normalizado, perfil por usuario, materia-nivel, competencia docente, clase/calificacion y tokens hash.</li>
+<li>Columnas generadas: correo/nombre normalizado activo, una transferencia vigente, saldo disponible, disponibilidad ocupada y comprobante en revision.</li>
+</ul>
+<h3 id="indices">Indices</h3>
+<p>Hay indices para filtros frecuentes: usuario por rol/estado, compra por estudiante/estado, recibos por estado/fecha, saldo por estudiante/estado, disponibilidad por competencia/fecha, clases por estudiante/estado y competencia/fecha, calificaciones por docente/fecha y auditoria por entidad/fecha.</p>
+<p>Un indice acelera busquedas y joins; cuesta espacio y trabajo extra al insertar/actualizar. En CAPV EDU se usan donde los listados y reportes consultan estados, fechas y dueños.</p>
+<h2 id="6-triggers-y-vistas">6. Triggers y vistas</h2>
+<h3 id="triggers-8">Triggers (8)</h3>
+<ul>
+<li>Disponibilidad antes de insertar/actualizar: valida futuro, competencia activa, traslape y ausencia de clase activa.</li>
+<li>Clase antes/despues: copia datos de disponibilidad, evita reemplazarla y sincroniza estado de disponibilidad.</li>
+<li>Calificacion antes de insertar/actualizar: solo clase completada y estudiante/docente coherentes.</li>
+</ul>
+<h3 id="vistas-13">Vistas (13)</h3>
+<p><code>VW_DOCENTES_RESUMEN</code>, demanda por materia/nivel, horarios solicitados, clases por docente, docentes mejor calificados, paquetes seleccionados, comprobantes/clases por estado, clases por periodo, saldo total estudiante y dashboard administrador.</p>
+<p>Una vista es una consulta guardada: simplifica reportes y evita repetir joins. Fuente: <code>01_estructura.sql:947-1069</code>.</p>
+<h2 id="7-normalizacion">7. Normalizacion</h2>
+<ul>
+<li><strong>1FN:</strong> columnas atomicas; no hay listas de materias dentro de una columna, se usan tablas puente.</li>
+<li><strong>2FN:</strong> relaciones N:M usan <code>MATERIA_NIVEL</code> y <code>DOCENTE_MATERIA_NIVEL</code>; atributos dependen de la entidad correcta.</li>
+<li><strong>3FN:</strong> identidad comun se centraliza en <code>USUARIOS</code>; perfiles se separan. Roles son catalogo separado.</li>
+</ul>
+<p>Excepciones intencionales: <code>COMPRAS</code> guarda snapshots de paquete para preservar historial; <code>SALDOS_SESION.sesiones_disponibles</code> es generada. <code>HISTORIAL_ESTADOS</code>/<code>AUDITORIA</code> son polimorficas y <code>entidad_id</code> no puede tener FK convencional a todas las entidades.</p>
+<p>No fue posible comprobar esta información dentro del código fuente del proyecto.</p>
+<h2 id="8-conexion-con-backend-y-sql">8. Conexion con backend y SQL</h2>
+<p><code>AppConfig</code> lee <code>DB_URL</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, pool max/min y timeout. <code>DatabaseConfig</code> crea <code>HikariDataSource</code> con MySQL/JDBC, UTF-8 y UTC. Si <code>DB_PASSWORD</code> esta vacio, <code>AppServices</code> selecciona repositorios InMemory.</p>
+<p>JDBC usa <code>PreparedStatement</code>; valores no se concatenan directamente. Flujos como alta de estudiante, reemplazo de asignaciones, reserva y control de clase usan transacciones, rollback y en reservas <code>FOR UPDATE</code> para proteger disponibilidad/saldo.</p>
+<p>Ejemplo conceptual de reserva:</p>
+<pre><code class="hljs text">API -&gt; ReservationService -&gt; JdbcReservationRepository
+-&gt; bloquea saldo y disponibilidad
+-&gt; crea CLASES
+-&gt; restricciones/triggers validan
+-&gt; commit o rollback
+</code></pre>
+<h3 id="operaciones-comprobables-por-modulo">Operaciones comprobables por modulo</h3>
+<table>
+<thead>
+<tr>
+<th>Modulo</th>
+<th>Repository JDBC</th>
+<th>Tablas consultadas o modificadas</th>
+<th>Relacion con API</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticacion</td>
+<td><code>JdbcUserRepository</code>, <code>JdbcRefreshTokenRepository</code>, <code>JdbcPasswordResetTokenRepository</code></td>
+<td><code>USUARIOS</code>, <code>ROLES</code>, <code>ESTUDIANTES</code>, <code>DOCENTES</code>, <code>REFRESH_TOKENS</code>, <code>PASSWORD_RESET_TOKENS</code></td>
+<td>login, registro, refresh, logout y recuperacion</td>
+</tr>
+<tr>
+<td>Catalogo</td>
+<td><code>JdbcAcademicRepository</code></td>
+<td><code>NIVELES_ACADEMICOS</code>, <code>MATERIAS</code>, <code>MATERIA_NIVEL</code></td>
+<td><code>/niveles</code> y <code>/materias</code></td>
+</tr>
+<tr>
+<td>Docentes</td>
+<td><code>JdbcTeacherRepository</code></td>
+<td><code>DOCENTES</code>, <code>DOCENTE_MATERIA_NIVEL</code>, <code>MATERIA_NIVEL</code>, <code>CALIFICACIONES</code></td>
+<td><code>/docentes</code></td>
+</tr>
+<tr>
+<td>Paquetes y compras</td>
+<td><code>JdbcPackageRepository</code></td>
+<td><code>PAQUETES</code>, <code>COMPRAS</code>, <code>SALDOS_SESION</code>, <code>ESTUDIANTES</code></td>
+<td><code>/paquetes</code> y compras del estudiante</td>
+</tr>
+<tr>
+<td>Comprobantes</td>
+<td><code>JdbcReceiptRepository</code></td>
+<td><code>COMPROBANTES_PAGO</code>, con joins a <code>COMPRAS</code>, usuarios y estudiantes</td>
+<td><code>/comprobantes</code></td>
+</tr>
+<tr>
+<td>Horarios y clases</td>
+<td><code>JdbcAvailabilityRepository</code>, <code>JdbcReservationRepository</code></td>
+<td><code>DISPONIBILIDADES_DOCENTE</code>, <code>CLASES</code>, <code>SALDOS_SESION</code>, <code>CONTROLES_CLASE</code>, <code>MOVIMIENTOS_SALDO</code></td>
+<td>disponibilidades, <code>/clases</code> y control de clase</td>
+</tr>
+<tr>
+<td>Calificaciones y reportes</td>
+<td><code>JdbcGradeRepository</code>, <code>JdbcReportRepository</code></td>
+<td><code>CALIFICACIONES</code>, <code>CLASES</code>, vistas <code>VW_*</code> y tablas operativas</td>
+<td><code>/calificaciones</code> y <code>/reportes/*</code></td>
+</tr>
+</tbody></table>
+<h3 id="diferencias-entre-estructura-y-codigo-jdbc">Diferencias entre estructura y codigo JDBC</h3>
+<ul>
+<li><code>COMPROBANTES_PAGO</code> define <code>revisado_por_usuario_id</code>, pero <code>JdbcReceiptRepository.updateStatus()</code> actualiza estado, motivo y fecha, sin guardar el revisor.</li>
+<li>La aprobacion de un comprobante ocurre en llamadas separadas de <code>ReceiptService.reviewReceipt()</code>: actualiza saldo/compra y despues comprobante. El codigo no muestra una transaccion JDBC que cubra las tres operaciones.</li>
+<li><code>CLASES</code> permite <code>motivo_rechazo</code> y <code>cancelada_por_usuario_id</code>; <code>JdbcReservationRepository.updateStatus()</code> no actualiza esas columnas.</li>
+<li><code>HISTORIAL_ESTADOS</code> y <code>AUDITORIA</code> existen en el esquema y datos demo, pero no se encontro un repository JDBC que los lea o escriba.</li>
+<li><code>JdbcAvailabilityRepository.create()</code> toma la primera asignacion activa <code>DOCENTE_MATERIA_NIVEL</code> del docente; el esquema permite varias competencias, pero la solicitud no escoge una de forma explicita.</li>
+</ul>
+<p>Estas diferencias deben explicarse como implementacion actual, no como comportamiento supuesto.</p>
+<h2 id="9-datos-demo">9. Datos demo</h2>
+<p><code>02_datos_demo.sql</code> crea 3 roles, 4 usuarios, perfiles, 4 niveles, 4 materias, 14 mapeos, 3 paquetes, transferencia, compras, recibos, saldo, disponibilidades, clases, controles, movimientos, calificacion, historial y auditoria. Trunca tablas antes de insertar; solo debe usarse en desarrollo.</p>
+<h2 id="10-limites-comprobables">10. Limites comprobables</h2>
+<p>Los scripts SQL definen estructura, restricciones, datos demostrativos y una migracion condicional; no contienen evidencia de una instancia concreta, permisos operativos, copias de seguridad ni ejecucion de migraciones.</p>
+<p>No fue posible comprobar esta información dentro del código fuente del proyecto.</p>
+<h2 id="11-glosario">11. Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Termino</th>
+<th>Explicacion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PK</td>
+<td>Identificador unico de cada fila.</td>
+</tr>
+<tr>
+<td>FK</td>
+<td>Columna que apunta a PK de otra tabla.</td>
+</tr>
+<tr>
+<td>Cardinalidad</td>
+<td>Cuantas filas se relacionan: 1:N o N:M.</td>
+</tr>
+<tr>
+<td>InnoDB</td>
+<td>Motor MySQL con transacciones y FK.</td>
+</tr>
+<tr>
+<td>Indice</td>
+<td>Estructura para buscar mas rapido.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Codigo SQL automatico ante insert/update.</td>
+</tr>
+<tr>
+<td>Vista</td>
+<td>Consulta SQL guardada como tabla virtual.</td>
+</tr>
+<tr>
+<td>Normalizacion</td>
+<td>Organizacion para reducir duplicados/anomalias.</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>Regla de validez aplicada por base de datos.</td>
+</tr>
+<tr>
+<td>Transaccion</td>
+<td>Grupo de cambios que se confirma o revierte completo.</td>
+</tr>
+</tbody></table>
+<h2 id="12-50-preguntas-tecnicas-con-respuestas">12. 50 preguntas tecnicas con respuestas</h2>
+<ol>
+<li><strong>Que motor usa?</strong> InnoDB.</li>
+<li><strong>Que DB crea?</strong> <code>capv_edu</code>.</li>
+<li><strong>Que charset usa?</strong> <code>utf8mb4</code>.</li>
+<li><strong>Que es una PK?</strong> Identificador unico de fila.</li>
+<li><strong>Que es FK?</strong> Referencia a una tabla padre.</li>
+<li><strong>Que tabla almacena cuentas?</strong> <code>USUARIOS</code>.</li>
+<li><strong>Que tabla almacena roles?</strong> <code>ROLES</code>.</li>
+<li><strong>Como se evita correo duplicado?</strong> <code>correo_normalizado</code> unico.</li>
+<li><strong>Que perfiles separa?</strong> <code>ESTUDIANTES</code> y <code>DOCENTES</code>.</li>
+<li><strong>Que relacion hay materia-nivel?</strong> N:M mediante <code>MATERIA_NIVEL</code>.</li>
+<li><strong>Que asigna docente a competencia?</strong> <code>DOCENTE_MATERIA_NIVEL</code>.</li>
+<li><strong>Que vende sesiones?</strong> <code>PAQUETES</code>.</li>
+<li><strong>Que conserva precio historico?</strong> <code>COMPRAS.precio_snapshot</code>.</li>
+<li><strong>Que guarda transferencia?</strong> <code>DATOS_TRANSFERENCIA</code>.</li>
+<li><strong>Que valida CLABE?</strong> CHECK de 18 digitos.</li>
+<li><strong>Que guarda metadata de recibo?</strong> <code>COMPROBANTES_PAGO</code>.</li>
+<li><strong>Se guarda archivo como BLOB?</strong> No se evidencia BLOB; usa storage key.</li>
+<li><strong>Que tabla guarda creditos?</strong> <code>SALDOS_SESION</code>.</li>
+<li><strong>Como calcula disponibles?</strong> Columna generada.</li>
+<li><strong>Que tabla guarda horario?</strong> <code>DISPONIBILIDADES_DOCENTE</code>.</li>
+<li><strong>Que tabla guarda reserva/clase?</strong> <code>CLASES</code>.</li>
+<li><strong>Que evita doble ocupacion?</strong> Unique generado de disponibilidad activa.</li>
+<li><strong>Que controla inicio/final?</strong> <code>CONTROLES_CLASE</code>.</li>
+<li><strong>Que registra consumo?</strong> <code>MOVIMIENTOS_SALDO</code>.</li>
+<li><strong>Que guarda estrellas?</strong> <code>CALIFICACIONES</code>.</li>
+<li><strong>Rango de puntuacion?</strong> 1 a 5.</li>
+<li><strong>Que guarda refresh tokens?</strong> <code>REFRESH_TOKENS</code>.</li>
+<li><strong>Que guarda recuperacion?</strong> <code>PASSWORD_RESET_TOKENS</code>.</li>
+<li><strong>Que guarda auditoria?</strong> <code>AUDITORIA</code>.</li>
+<li><strong>Que guarda historial generico?</strong> <code>HISTORIAL_ESTADOS</code>.</li>
+<li><strong>Que es CHECK?</strong> Regla de valor permitido.</li>
+<li><strong>Que es UNIQUE?</strong> Regla de no repeticion.</li>
+<li><strong>Que es indice?</strong> Acelerador de consulta.</li>
+<li><strong>Que es trigger?</strong> Regla SQL automatica.</li>
+<li><strong>Cuantos triggers crea?</strong> Ocho.</li>
+<li><strong>Cuantas vistas crea?</strong> Trece.</li>
+<li><strong>Que vista da dashboard admin?</strong> <code>VW_DASHBOARD_ADMINISTRADOR</code>.</li>
+<li><strong>Que vista resume docentes?</strong> <code>VW_DOCENTES_RESUMEN</code>.</li>
+<li><strong>Que normaliza identidad?</strong> Separar usuarios de perfiles.</li>
+<li><strong>Que denormalizacion es intencional?</strong> Snapshots de compras.</li>
+<li><strong>Que script recrea todo?</strong> <code>01_estructura.sql</code>.</li>
+<li><strong>Que script carga demo?</strong> <code>02_datos_demo.sql</code>.</li>
+<li><strong>Que script agrega URL clase?</strong> <code>03_url_sesion_clases.sql</code>.</li>
+<li><strong>Que hace seed antes de insertar?</strong> TRUNCATE de tablas.</li>
+<li><strong>Que selecciona JDBC?</strong> <code>DB_PASSWORD</code> no vacio.</li>
+<li><strong>Que pool usa Java?</strong> HikariCP.</li>
+<li><strong>Que evita inyeccion SQL?</strong> PreparedStatement.</li>
+<li><strong>Que protege reserva concurrente?</strong> Transaccion y <code>FOR UPDATE</code>.</li>
+<li><strong>Que no se comprobo?</strong> No fue posible comprobar esta información dentro del código fuente del proyecto.</li>
+<li><strong>Como explicarlo?</strong> "El esquema separa identidad, catalogo, pagos y clases; FK, checks, triggers e indices mantienen consistencia".</li>
+</ol>
+
+	
+
+</body></html>

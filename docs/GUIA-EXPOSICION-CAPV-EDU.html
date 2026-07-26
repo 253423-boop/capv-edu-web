@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Guía de exposición técnica - CAPV EDU</title>
+  <style>
+    body { font-family: Aptos, Arial, sans-serif; color: #172b4d; line-height: 1.45; margin: 32px; }
+    h1 { color: #174ea6; font-size: 25pt; }
+    h2 { color: #174ea6; border-bottom: 1px solid #9ab7e8; margin-top: 28px; }
+    h3 { color: #245ca6; margin-bottom: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #b8c7de; padding: 8px; vertical-align: top; }
+    th { background: #eaf2ff; }
+    code { background: #f1f4f8; font-family: Consolas, monospace; padding: 1px 4px; }
+    pre { background: #f1f4f8; border-left: 4px solid #2f6bc2; padding: 12px; white-space: pre-wrap; }
+    .note { background: #fff7db; border-left: 4px solid #e5a900; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>CAPV EDU: guía para exposición técnica</h1>
+  <p>Contenido elaborado a partir de la implementación del proyecto CAPV EDU: frontend, backend Java, rutas, servicios, repositories y scripts SQL.</p>
+
+  <h2>1. API REST, HTTP y endpoints</h2>
+  <h3>¿Qué es una API y por qué se usa?</h3>
+  <p>Una API permite que el frontend se comunique con el backend. En CAPV EDU el frontend solicita operaciones HTTP, por ejemplo <code>GET /api/v1/paquetes</code>, y el backend Java devuelve datos. Esto evita que el navegador acceda directamente a MySQL.</p>
+  <h3>¿Qué es un endpoint?</h3>
+  <p>Es una combinación de método HTTP y ruta. Ejemplo: <code>POST /api/v1/auth/login</code>. Las rutas se registran en <code>backend/src/main/java/com/capvedu/config/RouteConfig.java</code>.</p>
+  <table>
+    <tr><th>Método</th><th>Uso real en CAPV EDU</th><th>Ejemplo</th></tr>
+    <tr><td>GET</td><td>Consulta información.</td><td><code>GET /api/v1/paquetes</code></td></tr>
+    <tr><td>POST</td><td>Crea recursos o ejecuta acciones.</td><td><code>POST /api/v1/clases</code></td></tr>
+    <tr><td>PATCH</td><td>Actualiza parcialmente un recurso.</td><td><code>PATCH /api/v1/clases/{id}/estado</code></td></tr>
+    <tr><td>PUT</td><td>Reemplaza datos o asociaciones.</td><td><code>PUT /api/v1/materias/{id}/niveles</code></td></tr>
+    <tr><td>DELETE</td><td>Elimina o retira un recurso según la regla del módulo.</td><td><code>DELETE /api/v1/paquetes/{id}</code></td></tr>
+  </table>
+  <h3>¿Qué contiene una petición y una respuesta?</h3>
+  <p>Una petición contiene método, ruta, headers y, cuando corresponde, body JSON o multipart. Para rutas privadas el frontend manda <code>Authorization: Bearer &lt;token&gt;</code>. Una respuesta contiene código HTTP, headers y normalmente JSON.</p>
+  <pre>{
+  "success": true,
+  "code": "...",
+  "message": "...",
+  "data": {},
+  "errors": {},
+  "requestId": "...",
+  "timestamp": "..."
+}</pre>
+  <p>Este formato proviene de <code>ApiResponse.java</code>. La descarga de un comprobante es la excepción: devuelve bytes de imagen y MIME.</p>
+  <h3>Endpoints principales</h3>
+  <table>
+    <tr><th>Módulo</th><th>Endpoints</th></tr>
+    <tr><td>Autenticación</td><td><code>POST /auth/login</code>, <code>/auth/registro</code>, <code>/auth/refresh</code>, <code>/auth/logout</code>, <code>/auth/recuperar</code></td></tr>
+    <tr><td>Usuarios</td><td><code>GET/PATCH /usuarios/me</code>, <code>GET/PATCH /estudiantes/{id}</code>, <code>GET/POST/PATCH /docentes</code></td></tr>
+    <tr><td>Paquetes y compras</td><td><code>GET/POST/PATCH/DELETE /paquetes</code>, <code>POST /estudiantes/me/compras</code></td></tr>
+    <tr><td>Comprobantes</td><td><code>POST /comprobantes</code>, <code>GET /comprobantes</code>, <code>PATCH /comprobantes/{id}/revision</code></td></tr>
+    <tr><td>Clases</td><td><code>POST /clases</code>, <code>GET /clases/me</code>, <code>PATCH /clases/{id}/estado</code>, <code>POST /clases/{id}/iniciar</code>, <code>POST /clases/{id}/finalizar</code></td></tr>
+    <tr><td>Calificaciones y reportes</td><td><code>GET/POST /calificaciones</code>, <code>GET /reportes/resumen</code>, <code>GET /estudiantes/me/dashboard</code></td></tr>
+  </table>
+
+  <h2>2. Backend y tecnologías</h2>
+  <p>El backend inicia en <code>backend/src/main/java/com/capvedu/App.java</code>. <code>App.main</code> crea <code>AppConfig</code>, construye servicios con <code>AppServices.create</code>, registra rutas y arranca Javalin.</p>
+  <table>
+    <tr><th>Tecnología</th><th>Implementación y utilidad</th></tr>
+    <tr><td>Java 17 y Maven</td><td>Java implementa el backend. Maven, mediante <code>pom.xml</code>, administra dependencias y genera el JAR ejecutable.</td></tr>
+    <tr><td>Javalin</td><td>Expone la API REST y maneja rutas y contexto HTTP.</td></tr>
+    <tr><td>Jackson y DTOs</td><td>Convierte JSON a records como <code>LoginRequest</code> y genera respuestas DTO.</td></tr>
+    <tr><td>MySQL, JDBC y HikariCP</td><td><code>DatabaseConfig.java</code> crea el pool de conexiones; repositories JDBC ejecutan SQL preparado.</td></tr>
+    <tr><td>JWT y BCrypt</td><td><code>JwtService</code> firma tokens HMAC-SHA256; <code>PasswordService</code> protege contraseñas con BCrypt.</td></tr>
+    <tr><td>Almacenamiento</td><td><code>LocalFileStorage</code> guarda comprobantes localmente; <code>S3FileStorage</code> existe como opción configurada.</td></tr>
+  </table>
+  <h3>¿Por qué se usa AppConfig?</h3>
+  <p><code>AppConfig.java</code> centraliza variables como puerto, prefijo API, secreto JWT, credenciales de base de datos, CORS, almacenamiento y límite de comprobantes. Evita escribir esos valores dentro de controllers.</p>
+  <h3>¿Dónde está MySQL?</h3>
+  <p><code>DatabaseConfig.java</code> crea <code>HikariDataSource</code> a partir de <code>DB_URL</code>, <code>DB_USER</code> y <code>DB_PASSWORD</code>. Si la configuración no crea datasource, <code>AppServices</code> selecciona repositories en memoria.</p>
+
+  <h2>3. Arquitectura backend</h2>
+  <p>CAPV EDU usa arquitectura en capas y Repository Pattern.</p>
+  <pre>Frontend
+  -&gt; API REST / Javalin
+  -&gt; Middleware
+  -&gt; Controller
+  -&gt; Service
+  -&gt; Repository
+  -&gt; MySQL o FileStorage</pre>
+  <table>
+    <tr><th>Capa</th><th>Archivos</th><th>Responsabilidad</th></tr>
+    <tr><td>Rutas</td><td><code>RouteConfig.java</code></td><td>Registra endpoints y roles permitidos.</td></tr>
+    <tr><td>Middleware</td><td><code>AuthMiddleware</code>, <code>CorsMiddleware</code>, <code>RequestIdMiddleware</code></td><td>Valida token, CORS, headers y request ID.</td></tr>
+    <tr><td>Controller</td><td>Carpeta <code>controller/</code></td><td>Recibe HTTP, interpreta DTO y responde.</td></tr>
+    <tr><td>Service</td><td>Carpeta <code>service/</code></td><td>Aplica reglas de negocio, estados y propiedad del recurso.</td></tr>
+    <tr><td>Repository</td><td>Carpeta <code>repository/</code></td><td>Abstrae acceso a datos; JDBC usa <code>PreparedStatement</code>.</td></tr>
+  </table>
+  <h3>Ejemplo: crear una clase</h3>
+  <pre>POST /api/v1/clases
+  -&gt; AuthMiddleware valida JWT de estudiante
+  -&gt; ReservationController recibe ReservationRequest
+  -&gt; ReservationService valida reglas
+  -&gt; JdbcReservationRepository bloquea disponibilidad y saldo
+  -&gt; INSERT en CLASES
+  -&gt; ApiResponse JSON</pre>
+
+  <h2>4. Seguridad</h2>
+  <h3>¿Cómo se protegen las contraseñas?</h3>
+  <p><code>PasswordService.java</code> usa BCrypt. La base guarda hash, no contraseña original. En login, <code>AuthService</code> busca usuario activo y compara contraseña contra el hash.</p>
+  <h3>¿Qué es un token?</h3>
+  <p>Es una credencial temporal. CAPV EDU usa access token y refresh token JWT. El access token dura 30 minutos por defecto y el refresh token 7 días por defecto. Las rutas privadas requieren Bearer token.</p>
+  <h3>¿Qué es CORS y por qué se usa?</h3>
+  <p>CORS permite que el navegador acepte solicitudes entre frontend y backend de orígenes distintos. <code>CorsMiddleware.java</code> solo agrega permisos cuando <code>Origin</code> coincide con <code>APP_FRONTEND_ORIGINS</code>. Sin CORS correcto, el navegador puede bloquear la respuesta de una API externa.</p>
+  <h3>¿Cómo controlan permisos por rol?</h3>
+  <pre>JWT Bearer
+  -&gt; AuthMiddleware verifica access token
+  -&gt; crea UserPrincipal
+  -&gt; RouteConfig exige rol
+  -&gt; Service valida propiedad y regla de negocio</pre>
+  <p>Roles: <code>ADMINISTRADOR</code>, <code>DOCENTE</code> y <code>ESTUDIANTE</code>. Por ejemplo, el estudiante crea clases; el docente inicia/finaliza sus clases; el administrador revisa comprobantes.</p>
+
+  <h2>5. Módulos implementados</h2>
+  <table>
+    <tr><th>Módulo</th><th>Clases principales</th><th>Tablas</th></tr>
+    <tr><td>Autenticación</td><td><code>AuthController</code>, <code>AuthService</code></td><td><code>USUARIOS</code>, <code>ROLES</code>, <code>REFRESH_TOKENS</code></td></tr>
+    <tr><td>Usuarios, alumnos y docentes</td><td><code>UserController</code>, <code>StudentController</code>, <code>TeacherController</code></td><td><code>USUARIOS</code>, <code>ESTUDIANTES</code>, <code>DOCENTES</code></td></tr>
+    <tr><td>Catálogo</td><td><code>AcademicController</code>, <code>AcademicService</code></td><td><code>NIVELES_ACADEMICOS</code>, <code>MATERIAS</code>, <code>MATERIA_NIVEL</code></td></tr>
+    <tr><td>Paquetes y comprobantes</td><td><code>PackageController</code>, <code>ReceiptController</code></td><td><code>PAQUETES</code>, <code>COMPRAS</code>, <code>COMPROBANTES_PAGO</code>, <code>SALDOS_SESION</code></td></tr>
+    <tr><td>Clases</td><td><code>AvailabilityController</code>, <code>ReservationController</code>, <code>SessionController</code></td><td><code>DISPONIBILIDADES_DOCENTE</code>, <code>CLASES</code>, <code>CONTROLES_CLASE</code>, <code>MOVIMIENTOS_SALDO</code></td></tr>
+    <tr><td>Calificaciones y reportes</td><td><code>GradeController</code>, <code>ReportController</code></td><td><code>CALIFICACIONES</code> y vistas <code>VW_*</code></td></tr>
+  </table>
+  <p class="note"><strong>Nota:</strong> el código conserva rutas alias históricas bajo <code>/reservas</code> y <code>/sesiones</code>, pero la entidad principal y la interfaz actual usan el término <strong>clase</strong>.</p>
+
+  <h2>6. Preguntas de razonamiento</h2>
+  <h3>¿Qué ocurriría si se elimina el Service?</h3>
+  <p>Los controllers mezclarían HTTP, validaciones, cambios de estado, autorización por propietario y consultas. En CAPV EDU, <code>ReservationService</code>, <code>ReceiptService</code> y <code>GradeService</code> concentran estas reglas.</p>
+  <h3>¿Qué pasaría si los controllers consultaran MySQL directamente?</h3>
+  <p>Se mezclarían rutas HTTP, SQL y reglas en una clase. Los repositories actuales centralizan SQL y permiten alternar JDBC e InMemory.</p>
+  <h3>¿Qué ventajas tiene Repository?</h3>
+  <p>Centraliza consultas, usa SQL preparado, reduce duplicación y separa persistencia de reglas de negocio.</p>
+  <h3>¿Por qué el frontend no consulta MySQL?</h3>
+  <p>Expondría credenciales y estructura de datos. Además, no aplicaría JWT, roles, reglas de saldo, propiedad de comprobantes ni validaciones del backend.</p>
+  <h3>¿Qué pasaría si el backend respondiera HTML en lugar de JSON?</h3>
+  <p>El frontend no funcionaría como está implementado: <code>http-client.js</code> espera JSON y extrae <code>payload.data</code>.</p>
+  <h3>Mejoras identificables en el código</h3>
+  <ol>
+    <li>Hacer transaccional la aprobación de comprobantes para compra, saldo y comprobante.</li>
+    <li>Guardar <code>revisado_por_usuario_id</code> al revisar comprobantes.</li>
+    <li>Implementar la confirmación de nueva contraseña; existe token de recuperación, pero no se encontró endpoint para completar el cambio.</li>
+    <li>Retirar o documentar formalmente los alias históricos de reservas y sesiones.</li>
+  </ol>
+  <p><strong>Preguntas sobre cuál fue el módulo más difícil, problemas encontrados durante desarrollo o cómo se solucionaron:</strong> no cuento con esa información.</p>
+</body>
+</html>

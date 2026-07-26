@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CAPV EDU Backend - Endpoints y Payloads para Postman</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #172033; line-height: 1.35; font-size: 11px; }
+    h1 { font-size: 24px; margin: 0 0 8px; color: #0f3b66; }
+    h2 { font-size: 17px; margin: 22px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #d8e6f3; color: #0f3b66; page-break-after: avoid; }
+    h3 { font-size: 13px; margin: 14px 0 5px; color: #234f77; page-break-after: avoid; }
+    p { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 7px 0 12px; page-break-inside: avoid; }
+    th, td { border: 1px solid #c9d6e2; padding: 5px 6px; vertical-align: top; }
+    th { background: #edf5fc; color: #163d5e; text-align: left; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    pre { margin: 4px 0 0; padding: 7px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
+    .meta { background: #f2f7fc; border: 1px solid #cfe1f2; padding: 10px; border-radius: 6px; margin: 10px 0 14px; }
+    .endpoint { page-break-inside: avoid; margin-bottom: 10px; }
+    .method { display: inline-block; min-width: 48px; text-align: center; padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 10px; }
+    .GET { background: #1f883d; }
+    .POST { background: #0969da; }
+    .PUT { background: #9a6700; }
+    .PATCH { background: #8250df; }
+    .DELETE { background: #cf222e; }
+    .path { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+    .roles { color: #57606a; font-size: 10px; }
+    .small { font-size: 10px; color: #57606a; }
+  </style>
+</head>
+<body>
+  <h1>CAPV EDU Backend - Endpoints y Payloads para Postman</h1>
+  <div class="meta">
+    <p><strong>Base URL local:</strong> <code>http://localhost:8080/api/v1</code></p>
+    <p><strong>Header para endpoints protegidos:</strong> <code>Authorization: Bearer &lt;accessToken&gt;</code></p>
+    <p><strong>JSON:</strong> <code>Content-Type: application/json</code></p>
+    <p><strong>Multipart:</strong> para comprobantes usar campo <code>archivo</code>.</p>
+  </div>
+
+  <h2>Credenciales Demo</h2>
+  <table>
+    <tr><th>Rol</th><th>Correo</th><th>Contrasena</th></tr>
+    <tr><td>ADMINISTRADOR</td><td><code>admin@capvedu.local</code></td><td><code>DemoAdmin123!</code></td></tr>
+    <tr><td>DOCENTE</td><td><code>docente@capvedu.local</code></td><td><code>DemoDocente123!</code></td></tr>
+    <tr><td>ESTUDIANTE</td><td><code>estudiante@capvedu.local</code></td><td><code>DemoEstudiante123!</code></td></tr>
+  </table>
+
+  <h2>Auth y Usuario Actual</h2>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/auth/login</span> <span class="roles">Publico</span></p><pre>{
+  "correo": "admin@capvedu.local",
+  "contrasena": "DemoAdmin123!"
+}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/auth/registro</span> <span class="roles">Publico</span></p><pre>{
+  "nombreCompleto": "Juan Perez",
+  "correo": "juan.perez@test.com",
+  "contrasena": "DemoStudent123!"
+}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/auth/recuperar</span> / <span class="path">/auth/recuperar-contrasena</span> <span class="roles">Publico</span></p><pre>{
+  "correo": "admin@capvedu.local"
+}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/auth/refresh</span> <span class="roles">Publico</span></p><pre>{
+  "refreshToken": "ey..."
+}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/auth/logout</span> <span class="roles">Autenticado</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/usuarios/me</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/usuarios/me</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>{
+  "nombreCompleto": "Nombre Actualizado"
+}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/usuarios/me/historial</span> <span class="roles">ESTUDIANTE, DOCENTE</span></p><pre>Sin body</pre></div>
+
+  <h2>Academico</h2>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/niveles</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/niveles</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombre": "Primaria Alta",
+  "descripcion": "Nivel de prueba"
+}</pre></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/niveles/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/materias</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/materias</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombre": "Matematicas Avanzadas",
+  "descripcion": "Materia de prueba",
+  "nivelIds": [1]
+}</pre></div>
+  <div class="endpoint"><p><span class="method PUT">PUT</span> <span class="path">/materias/{id}/niveles</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nivelIds": [1, 2]
+}</pre></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/materias/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+
+  <h2>Usuarios y Docentes</h2>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/estudiantes?page=1&amp;pageSize=10</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/estudiantes/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/docentes?page=1&amp;pageSize=10</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/docentes</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombreCompleto": "Nuevo Docente",
+  "correo": "nuevo.docente@test.com",
+  "contrasena": "DemoDocente123!",
+  "asignaciones": [
+    { "materiaId": 1, "nivelId": 1 }
+  ]
+}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/docentes/{id}</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/docentes/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombreCompleto": "Docente Actualizado",
+  "asignaciones": [
+    { "materiaId": 2, "nivelId": 2 }
+  ]
+}</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/usuarios/{id}/estado</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "estado": "activo"
+}</pre><p class="small">Valores: <code>activo</code>, <code>inactivo</code>.</p></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/usuarios/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+
+  <h2>Paquetes, Compras y Transferencia</h2>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/paquetes?activos=true</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/paquetes</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombre": "Pack 10 sesiones",
+  "descripcion": "Paquete de prueba",
+  "precio": 1500.0,
+  "sesiones": 10,
+  "duracionDias": 30
+}</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/paquetes/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "nombre": "Pack 10 actualizado",
+  "descripcion": "Descripcion actualizada",
+  "precio": 1700.0,
+  "sesiones": 10,
+  "duracionDias": 45
+}</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/paquetes/{id}/estado</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "activo": true
+}</pre></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/paquetes/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/paquetes/{id}/seleccion</span> <span class="roles">ESTUDIANTE</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/estudiantes/me/compras</span> <span class="roles">ESTUDIANTE</span></p><pre>{
+  "paqueteId": 1
+}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/estudiantes/me/compra-actual</span> <span class="roles">ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/estudiantes/me/compras</span> <span class="roles">ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/datos-transferencia</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method PUT">PUT</span> <span class="path">/datos-transferencia</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "banco": "Banco Nuevo",
+  "titular": "CAPV EDU",
+  "cuenta": "999999999999999999",
+  "clabe": "999999999999999999"
+}</pre></div>
+
+  <h2>Comprobantes</h2>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/comprobantes</span> / <span class="path">/estudiantes/me/comprobantes</span> <span class="roles">ESTUDIANTE</span></p><pre>Body: multipart/form-data
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/comprobantes</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/estudiantes/me/comprobantes</span> <span class="roles">ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/comprobantes/{id}</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/comprobantes/{id}/revision</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "estado": "aprobado"
+}</pre><p class="small">Valores: <code>aprobado</code>, <code>rechazado</code>.</p></div>
+
+  <h2>Disponibilidades y Reservas</h2>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/disponibilidades?docenteId=2&amp;soloDisponibles=true</span> <span class="roles">ADMINISTRADOR, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/disponibilidades</span> <span class="roles">ADMINISTRADOR</span></p><pre>{
+  "fechaInicio": "2026-07-20T14:00:00Z",
+  "fechaFin": "2026-07-20T15:00:00Z",
+  "docenteId": 2
+}</pre></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/disponibilidades/{id}</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/docentes/me/disponibilidades</span> <span class="roles">DOCENTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/docentes/me/disponibilidades</span> <span class="roles">DOCENTE</span></p><pre>{
+  "fechaInicio": "2026-07-20T16:00:00Z",
+  "fechaFin": "2026-07-20T17:00:00Z"
+}</pre></div>
+  <div class="endpoint"><p><span class="method DELETE">DELETE</span> <span class="path">/docentes/me/disponibilidades/{id}</span> <span class="roles">DOCENTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/reservas</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/reservas/me</span> <span class="roles">DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/reservas</span> <span class="roles">ESTUDIANTE</span></p><pre>{
+  "disponibilidadId": 1
+}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/reservas/{id}</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method PATCH">PATCH</span> <span class="path">/reservas/{id}/estado</span> <span class="roles">ADMINISTRADOR, DOCENTE, ESTUDIANTE</span></p><pre>{
+  "estado": "confirmada"
+}</pre><p class="small">Valores comunes: <code>confirmada</code>, <code>rechazada</code>, <code>cancelada</code>.</p></div>
+
+  <h2>Sesiones y Calificaciones</h2>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/sesiones</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/sesiones/me</span> <span class="roles">DOCENTE, ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/sesiones/{id}/iniciar</span> <span class="roles">DOCENTE</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/sesiones/{id}/finalizar</span> <span class="roles">DOCENTE</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/sesiones/reserva/{reservationId}/iniciar</span> <span class="roles">DOCENTE</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/sesiones/reserva/{reservationId}/finalizar</span> <span class="roles">DOCENTE</span></p><pre>{}</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/docentes/me/clase-actual</span> <span class="roles">DOCENTE</span></p><pre>Sin body
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/calificaciones</span> <span class="roles">ADMINISTRADOR</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method GET">GET</span> <span class="path">/calificaciones/me</span> <span class="roles">ESTUDIANTE</span></p><pre>Sin body</pre></div>
+  <div class="endpoint"><p><span class="method POST">POST</span> <span class="path">/calificaciones</span> <span class="roles">ESTUDIANTE</span></p><pre>{
+  "sesionId": 1,
+  "estrellas": 5,
+  "comentario": "Excelente clase"
+}</pre></div>
+
+  <h2>Reportes y Dashboards</h2>
+  <table>
+    <tr><th>Metodo</th><th>Ruta</th><th>Roles</th><th>Body</th></tr>
+    <tr><td>GET</td><td><code>/reportes/dashboard</code></td><td>ADMINISTRADOR, DOCENTE, ESTUDIANTE</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/operativos</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/demanda-materia</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/demanda-nivel</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/horarios-solicitados</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/sesiones-docente</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/docentes-calificados</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/paquetes-seleccionados</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/comprobantes-estado</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/reservas-estado</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/reportes/sesiones-periodo</code></td><td>ADMINISTRADOR</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/estudiantes/me/dashboard</code></td><td>ESTUDIANTE</td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/docentes/me/dashboard</code></td><td>DOCENTE</td><td>Sin body</td></tr>
+  </table>
+
+  <h2>Health</h2>
+  <table>
+    <tr><th>Metodo</th><th>Ruta</th><th>Body</th></tr>
+    <tr><td>GET</td><td><code>/health</code></td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/health/live</code></td><td>Sin body</td></tr>
+    <tr><td>GET</td><td><code>/health/ready</code></td><td>Sin body</td></tr>
+  </table>
+
+  <h2>Formato de Error</h2>
+  <pre>{
+  "success": false,
+  "code": "VALIDACION_FALLIDA",
+  "message": "Revisa los campos enviados.",
+  "data": null,
+  "errors": {
+    "campo": "detalle"
+  },
+  "error": {
+    "code": "VALIDACION_FALLIDA",
+    "message": "Revisa los campos enviados.",
+    "fields": {
+      "campo": "detalle"
+    }
+  },
+  "requestId": "uuid",
+  "timestamp": "2026-07-12T00:00:00Z"
+}</pre>
+</body>
+</html>

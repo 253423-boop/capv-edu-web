@@ -1,0 +1,735 @@
+<!DOCTYPE html><html><head><title></title><meta charset="utf-8"><style>* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+		'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+	line-height: 1.6;
+	font-size: 0.6875em; /* 11 pt */
+	color: #111;
+	margin: 0;
+}
+
+body > :first-child {
+	padding-top: 0;
+	margin-top: 0;
+}
+
+body > :last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	padding: 0.5em 0 0.25em;
+}
+
+h5,
+h6 {
+	padding: 0;
+}
+
+h5 {
+	font-size: 1em;
+}
+
+h6 {
+	font-size: 0.875em;
+	text-transform: uppercase;
+}
+
+p {
+	margin: 0.25em 0 1em;
+}
+
+blockquote {
+	margin: 0.5em 0 1em;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	border-left: 4px solid gainsboro;
+	font-style: italic;
+}
+
+ul,
+ol {
+	margin: 0;
+	margin-left: 1em;
+	padding: 0 1.5em 0.5em;
+}
+
+pre {
+	white-space: pre-wrap;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code,
+p code,
+li code,
+pre code {
+	background-color: #f8f8f8;
+	padding: 0.1em 0.375em;
+	border: 1px solid #f8f8f8;
+	border-radius: 0.25em;
+	font-family: monospace;
+	font-size: 1.2em;
+}
+
+pre code {
+	display: block;
+	padding: 0.5em;
+}
+
+.page-break {
+	page-break-after: always;
+}
+
+img {
+	max-width: 100%;
+	margin: 1em 0;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	display: block;
+	margin: 0 0 1em;
+	width: 100%;
+	overflow: auto;
+}
+
+table th,
+table td {
+	padding: 0.5em 1em;
+	border: 1px solid gainsboro;
+}
+
+table th {
+	font-weight: 600;
+}
+
+table tr {
+	background-color: white;
+	border-top: 1px solid gainsboro;
+}
+
+table tr:nth-child(2n) {
+	background-color: whitesmoke;
+}
+/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\md-to-pdf\markdown.css*/</style><style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\highlight.js\styles\github.css*/</style></head>
+	<body class="">
+		<h1 id="capv-edu-documento-tecnico-del-backend-y-api-rest">CAPV EDU: Documento Tecnico del Backend y API REST</h1>
+<h2 id="indice">Indice</h2>
+<ol>
+<li>Introduccion y arquitectura</li>
+<li>Tecnologias</li>
+<li>Archivos clave</li>
+<li>Capas y modulos</li>
+<li>API REST</li>
+<li>Seguridad y errores</li>
+<li>Persistencia y archivos</li>
+<li>Despliegue del backend en EC2</li>
+<li>Flujo de una peticion</li>
+<li>Glosario</li>
+<li>50 preguntas tecnicas</li>
+</ol>
+<h2 id="1-introduccion-y-arquitectura">1. Introduccion y arquitectura</h2>
+<p>El backend es una aplicacion Java que expone una API REST con Javalin. Una API REST permite que el frontend pida recursos por HTTP; por ejemplo, <code>GET /api/v1/paquetes</code> obtiene paquetes y <code>POST /api/v1/auth/login</code> autentica.</p>
+<p>La arquitectura implementada es por capas:</p>
+<pre><code class="hljs text">HTTP -&gt; RouteConfig -&gt; Middleware -&gt; Controller -&gt; Service -&gt; Repository -&gt; MySQL
+                                                   -&gt; FileStorage -&gt; disco local o S3
+</code></pre>
+<p>Esta separacion permite que una clase tenga una responsabilidad: rutas autorizan, controllers traducen HTTP, services aplican reglas y repositories ejecutan persistencia.</p>
+<h2 id="2-tecnologias-utilizadas">2. Tecnologias utilizadas</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Uso comprobado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Java 17</td>
+<td>Compilacion declarada por Maven.</td>
+</tr>
+<tr>
+<td>Maven</td>
+<td>Dependencias, pruebas y JAR ejecutable Shade.</td>
+</tr>
+<tr>
+<td>Javalin 7.2.2</td>
+<td>Servidor HTTP, rutas y contexto.</td>
+</tr>
+<tr>
+<td>Jackson 2.22.1</td>
+<td>JSON a/desde DTOs.</td>
+</tr>
+<tr>
+<td>HikariCP 7.1.0</td>
+<td>Pool de conexiones JDBC.</td>
+</tr>
+<tr>
+<td>MySQL Connector/J 9.7.0</td>
+<td>Driver JDBC MySQL.</td>
+</tr>
+<tr>
+<td>java-jwt 4.5.2</td>
+<td>Emision y verificacion JWT HMAC-256.</td>
+</tr>
+<tr>
+<td>BCrypt 0.10.2</td>
+<td>Hash de contrasenas.</td>
+</tr>
+<tr>
+<td>AWS SDK S3</td>
+<td>Almacenamiento S3 opcional de comprobantes.</td>
+</tr>
+<tr>
+<td>JUnit/AssertJ</td>
+<td>Pruebas automatizadas.</td>
+</tr>
+</tbody></table>
+<p>Evidencia: <code>backend/pom.xml</code>.</p>
+<h2 id="3-archivos-importantes">3. Archivos importantes</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Responsabilidad y que pasaria sin el</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/main/java/com/capvedu/App.java</code></td>
+<td>Punto de entrada: crea configuracion, servicios y Javalin. Sin el no inicia servidor.</td>
+</tr>
+<tr>
+<td><code>config/AppConfig.java</code></td>
+<td>Lee variables, puertos, prefijo, JWT, DB y almacenamiento. Sin el no hay configuracion central.</td>
+</tr>
+<tr>
+<td><code>config/AppServices.java</code></td>
+<td>Composition root: construye implementaciones JDBC/en memoria, services y storage. Sin el no se conectan dependencias.</td>
+</tr>
+<tr>
+<td><code>config/RouteConfig.java</code></td>
+<td>Mapa autoritativo de endpoints y roles. Sin el la API no expone rutas.</td>
+</tr>
+<tr>
+<td><code>config/DatabaseConfig.java</code></td>
+<td>Crea Hikari datasource si existe <code>DB_PASSWORD</code>.</td>
+</tr>
+<tr>
+<td><code>controller/*.java</code></td>
+<td>Recibe HTTP, DTOs, estado y respuesta.</td>
+</tr>
+<tr>
+<td><code>service/*.java</code></td>
+<td>Aplica reglas de negocio y coordina repositorios.</td>
+</tr>
+<tr>
+<td><code>repository/*Repository.java</code></td>
+<td>Contratos de datos; JDBC e InMemory son implementaciones.</td>
+</tr>
+<tr>
+<td><code>dto/*.java</code></td>
+<td>Records para contratos de entrada/salida.</td>
+</tr>
+<tr>
+<td><code>middleware/AuthMiddleware.java</code></td>
+<td>Exige Bearer JWT y rol.</td>
+</tr>
+<tr>
+<td><code>security/JwtService.java</code></td>
+<td>Firma/verifica access y refresh tokens.</td>
+</tr>
+<tr>
+<td><code>exception/ErrorHandler.java</code></td>
+<td>Convierte excepciones a JSON consistente.</td>
+</tr>
+<tr>
+<td><code>storage/LocalFileStorage.java</code>, <code>S3FileStorage.java</code></td>
+<td>Guarda/abre/elimina comprobantes.</td>
+</tr>
+</tbody></table>
+<h2 id="4-como-funciona-cada-capa">4. Como funciona cada capa</h2>
+<h3 id="configuracion-e-inicio">Configuracion e inicio</h3>
+<p><code>App.main</code> crea <code>AppConfig</code>, llama <code>AppServices.create</code>, registra rutas y arranca en el puerto configurado. Agrega shutdown hook para cerrar datasource y cliente S3 si existen.</p>
+<p><code>EnvironmentLoader</code> revisa primero variables del sistema y luego dotenv: <code>ENV_FILE</code>, <code>.env</code> del directorio, home y junto al JAR. <code>JWT_SECRET</code> es obligatorio y JWT exige al menos 32 caracteres.</p>
+<p>Valores visibles: puerto 8080, base <code>/api/v1</code>, entorno local, MySQL local por defecto, pool maximo 10/minimo 2 y recibos maximo 5 MiB. Fuente: <code>AppConfig.java</code>.</p>
+<h3 id="controller-service-repository-y-dto">Controller, Service, Repository y DTO</h3>
+<ul>
+<li><strong>DTO (Data Transfer Object):</strong> record que define datos enviados/recibidos. Evita usar entidades internas directamente.</li>
+<li><strong>Controller:</strong> usa <code>context.bodyAsClass</code>, llama service y responde <code>ApiResponse</code>.</li>
+<li><strong>Service:</strong> valida reglas y autorizacion de negocio.</li>
+<li><strong>Repository:</strong> interfaz de acceso a datos. JDBC usa SQL preparado; InMemory permite operar sin datasource.</li>
+</ul>
+<p>Ejemplo real de flujo de comprobante:</p>
+<pre><code class="hljs text">POST /comprobantes
+-&gt; ReceiptController.upload
+-&gt; ReceiptService.upload
+-&gt; FileValidation + FileStorage.save
+-&gt; ReceiptRepository.create
+-&gt; ApiResponse
+</code></pre>
+<h3 id="modulos-y-participantes">Modulos y participantes</h3>
+<table>
+<thead>
+<tr>
+<th>Modulo</th>
+<th>Controller -&gt; Service -&gt; repositorio principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Auth</td>
+<td><code>AuthController</code> -&gt; <code>AuthService</code> -&gt; <code>UserRepository</code>, refresh/reset repositories</td>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td><code>StudentController</code>, <code>TeacherController</code>, <code>UserAdminController</code> -&gt; servicios respectivos -&gt; user/teacher repositories</td>
+</tr>
+<tr>
+<td>Academico</td>
+<td><code>AcademicController</code> -&gt; <code>AcademicService</code> -&gt; <code>AcademicRepository</code></td>
+</tr>
+<tr>
+<td>Paquetes</td>
+<td><code>PackageController</code> -&gt; <code>PackageService</code> -&gt; <code>PackageRepository</code></td>
+</tr>
+<tr>
+<td>Transferencias</td>
+<td><code>TransferDataController</code> -&gt; <code>TransferDataService</code> -&gt; <code>TransferDataRepository</code></td>
+</tr>
+<tr>
+<td>Comprobantes</td>
+<td><code>ReceiptController</code> -&gt; <code>ReceiptService</code> -&gt; receipt/package repositories y storage</td>
+</tr>
+<tr>
+<td>Disponibilidad</td>
+<td><code>AvailabilityController</code> -&gt; <code>AvailabilityService</code> -&gt; <code>AvailabilityRepository</code></td>
+</tr>
+<tr>
+<td>Clases</td>
+<td><code>ReservationController</code>, <code>SessionController</code> -&gt; <code>ReservationService</code> -&gt; reservation/package/grade repositories</td>
+</tr>
+<tr>
+<td>Calificaciones</td>
+<td><code>GradeController</code> -&gt; <code>GradeService</code> -&gt; <code>GradeRepository</code></td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td><code>ReportController</code> -&gt; <code>ReportService</code> -&gt; <code>ReportRepository</code></td>
+</tr>
+<tr>
+<td>Portales</td>
+<td>Student/Teacher portal controllers -&gt; dashboard/history services</td>
+</tr>
+</tbody></table>
+<h3 id="modulos-endpoint-datos-y-respuesta">Modulos: endpoint, datos y respuesta</h3>
+<table>
+<thead>
+<tr>
+<th>Modulo</th>
+<th>Rutas principales</th>
+<th>Clases que intervienen</th>
+<th>Tablas o almacenamiento</th>
+<th>Resultado comprobable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticacion</td>
+<td><code>POST /auth/login</code>, <code>/auth/registro</code>, <code>/auth/refresh</code>, <code>/auth/logout</code>, <code>/auth/recuperar</code></td>
+<td><code>AuthController</code>, <code>AuthService</code>, <code>JwtService</code>, <code>PasswordService</code>, <code>UserRepository</code></td>
+<td><code>USUARIOS</code>, <code>ROLES</code>, <code>REFRESH_TOKENS</code>, <code>PASSWORD_RESET_TOKENS</code></td>
+<td>login/refresh devuelven <code>TokenResponse</code>; el resto devuelve <code>ApiResponse</code> con su <code>data</code> correspondiente</td>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td><code>GET/PATCH /usuarios/me</code>, <code>GET/PATCH /estudiantes/{id}</code>, <code>GET/POST/PATCH /docentes</code></td>
+<td><code>UserController</code>, <code>StudentController</code>, <code>TeacherController</code>; servicios y repositorios homonimos</td>
+<td><code>USUARIOS</code>, <code>ESTUDIANTES</code>, <code>DOCENTES</code>, <code>DOCENTE_MATERIA_NIVEL</code></td>
+<td>DTOs de perfil, lista paginada o detalle docente/estudiante dentro de <code>ApiResponse</code></td>
+</tr>
+<tr>
+<td>Academico</td>
+<td><code>GET/POST/DELETE /niveles</code>, <code>GET/POST/PUT/DELETE /materias</code></td>
+<td><code>AcademicController</code>, <code>AcademicService</code>, <code>AcademicRepository</code></td>
+<td><code>NIVELES_ACADEMICOS</code>, <code>MATERIAS</code>, <code>MATERIA_NIVEL</code></td>
+<td>niveles, materias y sus asociaciones</td>
+</tr>
+<tr>
+<td>Paquetes</td>
+<td><code>GET/POST/PATCH/DELETE /paquetes</code>, <code>POST /estudiantes/me/compras</code></td>
+<td><code>PackageController</code>, <code>PackageService</code>, <code>PackageRepository</code></td>
+<td><code>PAQUETES</code>, <code>COMPRAS</code>, <code>SALDOS_SESION</code></td>
+<td><code>PackageResponse</code> o <code>PurchaseResponse</code></td>
+</tr>
+<tr>
+<td>Comprobantes</td>
+<td><code>POST /comprobantes</code>, <code>GET /comprobantes</code>, <code>PATCH /comprobantes/{id}/revision</code></td>
+<td><code>ReceiptController</code>, <code>ReceiptService</code>, <code>ReceiptRepository</code>, <code>FileStorage</code></td>
+<td><code>COMPROBANTES_PAGO</code>, <code>COMPRAS</code>, <code>SALDOS_SESION</code>; disco local o S3 segun configuracion</td>
+<td>metadata <code>ReceiptResponse</code>; el archivo se entrega como bytes, no como envoltura JSON</td>
+</tr>
+<tr>
+<td>Disponibilidad y clases</td>
+<td><code>/disponibilidades</code>, <code>/docentes/me/disponibilidades</code>, <code>/clases</code>, <code>/reservas</code></td>
+<td><code>AvailabilityController</code>, <code>ReservationController</code>, <code>SessionController</code>, servicios y repositorios correspondientes</td>
+<td><code>DISPONIBILIDADES_DOCENTE</code>, <code>CLASES</code>, <code>CONTROLES_CLASE</code>, <code>MOVIMIENTOS_SALDO</code></td>
+<td><code>AvailabilityResponse</code> y <code>ReservationResponse</code>; las rutas <code>/reservas</code> son alias registrados ademas de <code>/clases</code></td>
+</tr>
+<tr>
+<td>Calificaciones</td>
+<td><code>GET /calificaciones</code>, <code>/calificaciones/me</code>, <code>POST /calificaciones</code></td>
+<td><code>GradeController</code>, <code>GradeService</code>, <code>GradeRepository</code></td>
+<td><code>CALIFICACIONES</code>, <code>CLASES</code>, perfiles de estudiante/docente</td>
+<td><code>GradeResponse</code>; se exige clase completada y una calificacion por clase</td>
+</tr>
+<tr>
+<td>Reportes y portales</td>
+<td><code>/reportes/*</code>, <code>/estudiantes/me/dashboard</code>, <code>/docentes/me/dashboard</code>, <code>/usuarios/me/historial</code></td>
+<td><code>ReportController</code>, <code>StudentPortalController</code>, <code>TeacherPortalController</code> y sus services</td>
+<td>vistas <code>VW_*</code> y consultas JDBC a clases, compras, comprobantes y calificaciones</td>
+<td>mapas/DTOs de dashboard, historial y agregados</td>
+</tr>
+</tbody></table>
+<p>Como explicarlo en una exposicion: "La ruta acepta la peticion, el controller convierte JSON a DTO, el service valida reglas y permisos, y el repository usa SQL preparado. La respuesta se normaliza con <code>ApiResponse</code>, excepto el flujo binario de comprobantes".</p>
+<h2 id="5-api-rest">5. API REST</h2>
+<p>Todas las rutas usan el prefijo configurable <code>P</code>, por defecto <code>/api/v1</code>.</p>
+<h3 id="respuesta-comun">Respuesta comun</h3>
+<p><code>ApiResponse&lt;T&gt;</code> devuelve:</p>
+<pre><code class="hljs json"><span class="hljs-punctuation">{</span><span class="hljs-attr">"success"</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span><span class="hljs-attr">"code"</span><span class="hljs-punctuation">:</span><span class="hljs-string">"..."</span><span class="hljs-punctuation">,</span><span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span><span class="hljs-string">"..."</span><span class="hljs-punctuation">,</span><span class="hljs-attr">"data"</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">"errors"</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">"requestId"</span><span class="hljs-punctuation">:</span><span class="hljs-string">"..."</span><span class="hljs-punctuation">,</span><span class="hljs-attr">"timestamp"</span><span class="hljs-punctuation">:</span><span class="hljs-string">"..."</span><span class="hljs-punctuation">}</span>
+</code></pre>
+<p>Errores incluyen ademas <code>error</code> con codigo, mensaje y campos. El archivo de comprobante es excepcion: devuelve bytes y MIME de imagen.</p>
+<h3 id="inventario-resumido-de-endpoints">Inventario resumido de endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Endpoints principales y roles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Salud</td>
+<td><code>GET P/health</code>, <code>/live</code>, <code>/ready</code> publicos.</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td><code>POST P/auth/login</code>, <code>/registro</code>, <code>/recuperar*</code>, <code>/refresh</code>; logout autenticado.</td>
+</tr>
+<tr>
+<td>Perfil</td>
+<td><code>GET/PATCH P/usuarios/me</code> para roles autenticados.</td>
+</tr>
+<tr>
+<td>Catalogo</td>
+<td><code>GET P/niveles</code>, <code>GET P/materias</code> autenticados; escritura A.</td>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td>estudiantes A; docentes lectura A/E y escritura A; estado de usuario A.</td>
+</tr>
+<tr>
+<td>Paquetes</td>
+<td>lectura A/E; CRUD A; compras del estudiante E.</td>
+</tr>
+<tr>
+<td>Transferencia/recibos</td>
+<td>datos A/E con PUT A; carga E; revision A.</td>
+</tr>
+<tr>
+<td>Disponibilidades</td>
+<td>consulta A/E; propias D; administracion global A.</td>
+</tr>
+<tr>
+<td>Clases</td>
+<td>lista A o propia D/E; crear E; cambiar estado segun rol; iniciar/finalizar D.</td>
+</tr>
+<tr>
+<td>Calificaciones</td>
+<td>listar A, propias E, crear E.</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>resumen, demanda, horarios, docentes, paquetes y estados: A.</td>
+</tr>
+<tr>
+<td>Portales</td>
+<td>dashboard estudiante E, dashboard docente D, historial D/E.</td>
+</tr>
+</tbody></table>
+<p>La lista completa y roles se encuentran en <code>config/RouteConfig.java</code>. Un endpoint se explica en exposicion asi: "La ruta define quien entra; el controller adapta HTTP; el service decide reglas; el repository obtiene o modifica datos".</p>
+<h2 id="6-seguridad-cors-y-errores">6. Seguridad, CORS y errores</h2>
+<h3 id="jwt-y-contrasenas">JWT y contrasenas</h3>
+<p>JWT es un token firmado. <code>JwtService</code> usa HMAC-256, issuer, usuario, correo, nombre, rol, tipo <code>access</code>/<code>refresh</code> y expiracion. Access por defecto dura 30 minutos; refresh 7 dias. Refresh tokens se almacenan como SHA-256 hash y se revocan al renovarse.</p>
+<p>BCrypt hashea contrasenas con costo por defecto 12 y permite costos 10-14. Nunca se guarda la contrasena plana en el modelo de usuario.</p>
+<p><code>AuthMiddleware</code> exige formato <code>Authorization: Bearer &lt;access token&gt;</code>, verifica token y coloca <code>UserPrincipal</code> en contexto. <code>requireRole</code> restringe rutas.</p>
+<h3 id="cors-y-headers">CORS y headers</h3>
+<p><code>CorsMiddleware</code> solo agrega CORS cuando <code>Origin</code> coincide exactamente con <code>APP_FRONTEND_ORIGINS</code>. Permite Authorization, Content-Type, X-Request-Id y GET/POST/PUT/PATCH/DELETE/OPTIONS. RequestId middleware agrega ID y headers <code>nosniff</code>, <code>DENY</code>, <code>no-referrer</code> y <code>no-store</code>.</p>
+<h3 id="errores">Errores</h3>
+<p><code>ApiException</code> conserva HTTP status, codigo estable, mensaje y campos. <code>ErrorHandler</code> trata excepciones controladas, 404 e inesperadas; los detalles inesperados se registran del lado servidor.</p>
+<h2 id="7-persistencia-y-archivos">7. Persistencia y archivos</h2>
+<p>Si <code>DB_PASSWORD</code> esta vacio, <code>AppServices</code> selecciona repositorios en memoria. Si existe datasource, selecciona JDBC. Hikari configura URL, usuario, password, pool, timeout, UTF-8 y UTC.</p>
+<p>Los comprobantes no se guardan como BLOB en los DTOs inspeccionados: metadata queda en repository y bytes usan <code>FileStorage</code>.</p>
+<ul>
+<li>Local: ruta normalizada, UUID y extension sanitizada.</li>
+<li>S3: llave <code>&lt;prefix&gt;/&lt;ownerKey&gt;/&lt;uuid&gt;.&lt;extension&gt;</code> cuando <code>FILE_STORAGE=s3</code>.</li>
+</ul>
+<p><code>FileValidation</code> acepta JPEG/PNG y 5 MiB. ReceiptService autoriza lectura por estudiante propietario o administrador; aprobar activa saldo, rechazar actualiza estado.</p>
+<h2 id="8-despliegue-del-backend-en-ec2-implementado-en-el-repositorio">8. Despliegue del backend en EC2 implementado en el repositorio</h2>
+<p>Existe <code>backend/scripts/run-ec2.sh</code>, que espera directorio, JAR y dotenv; exporta <code>ENV_FILE</code> y ejecuta el JAR. Existe <code>backend/scripts/capv-edu-backend.service</code> para systemd con <code>ec2-user</code>, <code>/home/ec2-user</code> y <code>/home/ec2-user/capv-edu-backend.jar</code>.</p>
+<p><code>backend/TUTORIAL-AWS.md</code> documenta una arquitectura objetivo con Elastic Beanstalk, RDS MySQL, S3, Secrets Manager/Parameter Store, CloudWatch, ACM/ALB y Route 53 opcional; tambien describe alternativa EC2/SCP.</p>
+<p>No fue posible comprobar esta información dentro del código fuente del proyecto.</p>
+<h2 id="9-flujo-completo-de-una-reserva">9. Flujo completo de una reserva</h2>
+<pre><code class="hljs text">Frontend POST /clases + Bearer
+-&gt; AuthMiddleware valida JWT/rol E
+-&gt; ReservationController lee DTO
+-&gt; ReservationService aplica ReservationRules
+-&gt; JdbcReservationRepository bloquea disponibilidad y saldo con FOR UPDATE
+-&gt; INSERT/UPDATE CLASES, saldo y movimientos cuando corresponde
+-&gt; trigger/constraints MySQL protegen consistencia
+-&gt; ApiResponse JSON
+-&gt; frontend actualiza vista
+</code></pre>
+<h2 id="10-limites-comprobables">10. Limites comprobables</h2>
+<ul>
+<li>No se encontro endpoint de finalizacion de recuperacion de contrasena, aunque AuthService guarda token de recuperacion.</li>
+<li><code>/health</code>, <code>/live</code> y <code>/ready</code> llaman el mismo controller; semanticas distintas no estan implementadas en la capa de rutas.</li>
+<li>No fue posible comprobar esta información dentro del código fuente del proyecto.</li>
+</ul>
+<h2 id="11-glosario">11. Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Termino</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Javalin</td>
+<td>Framework Java ligero para servidor HTTP.</td>
+</tr>
+<tr>
+<td>Maven</td>
+<td>Herramienta para dependencias, compilacion y pruebas Java.</td>
+</tr>
+<tr>
+<td>DTO</td>
+<td>Objeto/record para transferir datos entre API y cliente.</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>Abstraccion de acceso a datos.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Capa de reglas y coordinacion de negocio.</td>
+</tr>
+<tr>
+<td>HikariCP</td>
+<td>Pool que reutiliza conexiones JDBC.</td>
+</tr>
+<tr>
+<td>JDBC</td>
+<td>API Java para conectarse a bases de datos.</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>Token firmado de autenticacion.</td>
+</tr>
+<tr>
+<td>BCrypt</td>
+<td>Algoritmo para hash de contrasenas.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Politica de origenes permitidos por navegador.</td>
+</tr>
+</tbody></table>
+<h2 id="12-50-preguntas-tecnicas-con-respuestas">12. 50 preguntas tecnicas con respuestas</h2>
+<ol>
+<li><strong>Que inicia el backend?</strong> <code>App.main</code>.</li>
+<li><strong>Que framework HTTP usa?</strong> Javalin.</li>
+<li><strong>Cual es el prefijo default?</strong> <code>/api/v1</code>.</li>
+<li><strong>Que compila Maven?</strong> Java 17 y un JAR ejecutable.</li>
+<li><strong>Que es RouteConfig?</strong> Registro central de endpoints y roles.</li>
+<li><strong>Que es AppServices?</strong> Composition root de dependencias.</li>
+<li><strong>Que es un controller?</strong> Adaptador entre HTTP y servicio.</li>
+<li><strong>Que es un service?</strong> Capa de reglas de negocio.</li>
+<li><strong>Que es un repository?</strong> Contrato/implementacion de datos.</li>
+<li><strong>Que es DTO?</strong> Contrato de datos de API.</li>
+<li><strong>Que JSON normaliza respuestas?</strong> <code>ApiResponse</code>.</li>
+<li><strong>Que valida Bearer?</strong> <code>AuthMiddleware</code>.</li>
+<li><strong>Que firma tokens?</strong> <code>JwtService</code> con HMAC-256.</li>
+<li><strong>Que protege contrasenas?</strong> BCrypt.</li>
+<li><strong>Que guarda refresh token?</strong> Su hash SHA-256.</li>
+<li><strong>Cuanto dura access token default?</strong> 30 minutos.</li>
+<li><strong>Cuanto dura refresh default?</strong> 7 dias.</li>
+<li><strong>Que exige JWT_SECRET?</strong> Minimo 32 caracteres.</li>
+<li><strong>Que es CORS?</strong> Control de origenes HTTP del navegador.</li>
+<li><strong>Donde se define CORS?</strong> <code>CorsMiddleware</code>.</li>
+<li><strong>Que crea request ID?</strong> <code>RequestIdMiddleware</code>.</li>
+<li><strong>Que convierte errores?</strong> <code>ErrorHandler</code>.</li>
+<li><strong>Que es HikariCP?</strong> Pool de conexiones JDBC.</li>
+<li><strong>Cuando usa JDBC?</strong> Cuando <code>DB_PASSWORD</code> no esta vacio.</li>
+<li><strong>Cuando usa memoria?</strong> Cuando no crea datasource.</li>
+<li><strong>Que driver SQL declara?</strong> MySQL Connector/J.</li>
+<li><strong>Que valida archivos?</strong> <code>FileValidation</code>.</li>
+<li><strong>Que formatos acepta recibo?</strong> JPEG y PNG.</li>
+<li><strong>Cual es limite de recibo default?</strong> 5 MiB.</li>
+<li><strong>Que guarda bytes localmente?</strong> <code>LocalFileStorage</code>.</li>
+<li><strong>Que guarda bytes en nube opcional?</strong> <code>S3FileStorage</code>.</li>
+<li><strong>Que endpoint autentica?</strong> <code>POST /auth/login</code>.</li>
+<li><strong>Que endpoint crea estudiante?</strong> <code>POST /auth/registro</code>.</li>
+<li><strong>Que endpoint crea clase?</strong> <code>POST /clases</code>.</li>
+<li><strong>Quien inicia clase?</strong> Docente en <code>POST /clases/{id}/iniciar</code>.</li>
+<li><strong>Quien revisa comprobantes?</strong> Administrador.</li>
+<li><strong>Quien califica?</strong> Estudiante autenticado.</li>
+<li><strong>Que clase aplica reglas de clase?</strong> <code>ReservationService</code>.</li>
+<li><strong>Que evita datos SQL inseguros?</strong> PreparedStatement en JDBC.</li>
+<li><strong>Que usa transacciones?</strong> Flujos JDBC de alta/reserva/control, entre otros.</li>
+<li><strong>Que ruta da dashboard estudiante?</strong> <code>/estudiantes/me/dashboard</code>.</li>
+<li><strong>Que ruta da dashboard docente?</strong> <code>/docentes/me/dashboard</code>.</li>
+<li><strong>Que ruta genera resumen de reportes?</strong> <code>/reportes/resumen</code>.</li>
+<li><strong>Que significa rol A/D/E?</strong> Administrador/Docente/Estudiante.</li>
+<li><strong>Que archivo configura DB?</strong> <code>DatabaseConfig.java</code>.</li>
+<li><strong>Que archivo configura variables?</strong> <code>AppConfig.java</code>.</li>
+<li><strong>Que script apoya EC2?</strong> <code>scripts/run-ec2.sh</code>.</li>
+<li><strong>Que servicio apoya reinicio?</strong> <code>capv-edu-backend.service</code>.</li>
+<li><strong>Que no se verifico del entorno?</strong> No fue posible comprobar esta información dentro del código fuente del proyecto.</li>
+<li><strong>Como explicarlo?</strong> "Cada capa evita mezclar HTTP, reglas y SQL; eso facilita probar, cambiar y proteger el sistema".</li>
+</ol>
+
+	
+
+</body></html>

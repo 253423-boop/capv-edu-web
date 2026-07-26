@@ -1,0 +1,9 @@
+﻿<section class="stack">
+<header class="page-header">
+  <div class="page-header-copy"><h1>Mi comprobante</h1><p>Consulta la compra pendiente y carga una imagen válida.</p></div>
+
+</header>
+<div id="view-alert" aria-live="polite"></div>
+<div class="split"><md-outlined-card class="card stack"><h2>Compra actual</h2><div id="purchase-summary" aria-busy="true"></div></md-outlined-card><md-outlined-card class="card stack"><h2>Comprobante</h2><div id="proof-status"></div>
+<form id="proof-form" class="stack" enctype="multipart/form-data"><label class="file-drop" for="proof-file">Selecciona JPG, JPEG o PNG, máximo 5 MB<input id="proof-file" name="archivo" type="file" accept="image/jpeg,image/png" aria-describedby="proof-file-error"></label><span class="field-error" id="proof-file-error"></span><md-filled-button class="btn btn-primary" type="submit">Enviar comprobante</md-filled-button></form></md-outlined-card></div>
+</section>

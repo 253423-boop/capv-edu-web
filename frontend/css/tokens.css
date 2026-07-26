@@ -1,0 +1,73 @@
+:root {
+  --color-primary: #2563EB;
+  --color-primary-dark: #1E40AF;
+  --color-sky: #0EA5E9;
+  --color-sky-light: #E0F2FE;
+  --color-active: #EAF2FF;
+  --color-app-bg: #F4F8FF;
+  --color-text: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+  --color-logo: #000000;
+
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #A16207;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #0369A1;
+  --color-info-bg: #E0F2FE;
+  --color-disabled: #94A3B8;
+  --color-surface: #FFFFFF;
+  --color-on-primary-muted: rgba(255, 255, 255, .82);
+  --color-overlay: rgba(15, 23, 42, 0.55);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .08);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, .10);
+  --drawer-width: 16rem;
+  --content-max: 90rem;
+  --transition: 160ms ease;
+
+  --md-ref-typeface-brand: Roboto, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-ref-typeface-plain: Roboto, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-sys-color-primary: #2563EB;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #EAF2FF;
+  --md-sys-color-on-primary-container: #1E40AF;
+  --md-sys-color-secondary: #0EA5E9;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #E0F2FE;
+  --md-sys-color-on-secondary-container: #0369A1;
+  --md-sys-color-error: #B91C1C;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FEE2E2;
+  --md-sys-color-on-error-container: #7F1D1D;
+  --md-sys-color-background: #F4F8FF;
+  --md-sys-color-on-background: #0F172A;
+  --md-sys-color-surface: #FFFFFF;
+  --md-sys-color-on-surface: #0F172A;
+  --md-sys-color-surface-container-low: #FFFFFF;
+  --md-sys-color-surface-container: #F4F8FF;
+  --md-sys-color-surface-container-high: #EAF2FF;
+  --md-sys-color-on-surface-variant: #64748B;
+  --md-sys-color-outline: #E2E8F0;
+  --md-sys-color-outline-variant: #E2E8F0;
+  --md-sys-shape-corner-small: .5rem;
+  --md-sys-shape-corner-medium: .75rem;
+  --md-sys-shape-corner-large: 1rem;
+}

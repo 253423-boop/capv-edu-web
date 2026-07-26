@@ -1,0 +1,11 @@
+﻿<section class="stack">
+<header class="page-header">
+  <div class="page-header-copy"><h1>Docentes</h1><p>Perfil, materias, niveles, calificación y estado del equipo docente.</p></div>
+  <md-filled-button class="btn btn-primary" id="add-teacher-button" type="button">Agregar docente</md-filled-button>
+</header>
+<div id="view-alert" aria-live="polite"></div>
+<div class="grid hero-metrics" id="teacher-metrics" aria-busy="true"></div>
+<div class="toolbar"><md-filled-text-field class="search-field" id="teacher-search" type="search" label="Buscar docente" placeholder="Nombre o correo"></md-filled-text-field></div>
+<div class="table-wrap"><table class="table-responsive"><thead><tr><th>Nombre</th><th>Correo</th><th>Materias</th><th>Niveles</th><th>Calificación</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="teacher-list" aria-busy="true"></tbody></table></div>
+<md-outlined-card class="empty-state card" id="teacher-empty" hidden><h2>Sin docentes</h2><p>Agrega el primer registro para comenzar.</p></md-outlined-card>
+</section>

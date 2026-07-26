@@ -1,0 +1,676 @@
+<!DOCTYPE html><html><head><title></title><meta charset="utf-8"><style>* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+		'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+	line-height: 1.6;
+	font-size: 0.6875em; /* 11 pt */
+	color: #111;
+	margin: 0;
+}
+
+body > :first-child {
+	padding-top: 0;
+	margin-top: 0;
+}
+
+body > :last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	padding: 0.5em 0 0.25em;
+}
+
+h5,
+h6 {
+	padding: 0;
+}
+
+h5 {
+	font-size: 1em;
+}
+
+h6 {
+	font-size: 0.875em;
+	text-transform: uppercase;
+}
+
+p {
+	margin: 0.25em 0 1em;
+}
+
+blockquote {
+	margin: 0.5em 0 1em;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	border-left: 4px solid gainsboro;
+	font-style: italic;
+}
+
+ul,
+ol {
+	margin: 0;
+	margin-left: 1em;
+	padding: 0 1.5em 0.5em;
+}
+
+pre {
+	white-space: pre-wrap;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code,
+p code,
+li code,
+pre code {
+	background-color: #f8f8f8;
+	padding: 0.1em 0.375em;
+	border: 1px solid #f8f8f8;
+	border-radius: 0.25em;
+	font-family: monospace;
+	font-size: 1.2em;
+}
+
+pre code {
+	display: block;
+	padding: 0.5em;
+}
+
+.page-break {
+	page-break-after: always;
+}
+
+img {
+	max-width: 100%;
+	margin: 1em 0;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	display: block;
+	margin: 0 0 1em;
+	width: 100%;
+	overflow: auto;
+}
+
+table th,
+table td {
+	padding: 0.5em 1em;
+	border: 1px solid gainsboro;
+}
+
+table th {
+	font-weight: 600;
+}
+
+table tr {
+	background-color: white;
+	border-top: 1px solid gainsboro;
+}
+
+table tr:nth-child(2n) {
+	background-color: whitesmoke;
+}
+/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\md-to-pdf\markdown.css*/</style><style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}/*# sourceURL=C:\Users\Ivanna\AppData\Local\npm-cache\_npx\55158e48eb5c59f7\node_modules\highlight.js\styles\github.css*/</style></head>
+	<body class="">
+		<h1 id="capv-edu-documento-tecnico-del-frontend">CAPV EDU: Documento Tecnico del Frontend</h1>
+<h2 id="indice">Indice</h2>
+<ol>
+<li>Introduccion</li>
+<li>Arquitectura y tecnologias</li>
+<li>Archivos importantes</li>
+<li>Navegacion y vistas</li>
+<li>Modulos funcionales</li>
+<li>Consumo de API, sesion y seguridad</li>
+<li>Interfaz, accesibilidad y responsive</li>
+<li>Carga y configuracion verificable</li>
+<li>Flujo completo</li>
+<li>Limites comprobables</li>
+<li>Glosario</li>
+<li>Preguntas tecnicas</li>
+</ol>
+<h2 id="1-introduccion">1. Introduccion</h2>
+<p>El frontend de CAPV EDU es una aplicacion web de una sola pagina (SPA, <em>Single Page Application</em>). Una SPA mantiene un unico <code>index.html</code> y cambia la vista visible mediante JavaScript, sin cargar un HTML completo por cada pantalla.</p>
+<p>Sirve para separar la experiencia del usuario de la logica del backend. El navegador muestra vistas para administrador, estudiante y docente; los datos reales se solicitan a una API REST cuando se usa <code>ApiRepository</code>.</p>
+<p>La entrada es <code>frontend/index.html</code>. Carga estilos, un import map para Material Web y Chart.js mediante <code>/npm/</code>, <code>js/material.js</code> y <code>js/app.js</code>. <code>app.js</code> inicia el router hash. Referencias: <code>frontend/index.html</code>, <code>frontend/js/app.js</code>, <code>frontend/js/router/router.js</code>.</p>
+<h3 id="arquitectura-textual">Arquitectura textual</h3>
+<pre><code class="hljs text">Usuario
+  -&gt; index.html
+  -&gt; js/app.js
+  -&gt; Router hash (#/rol/vista)
+  -&gt; plantilla HTML de views/
+  -&gt; shell publico o privado
+  -&gt; controller de modulo
+  -&gt; repository seleccionado
+  -&gt; ApiRepository -&gt; HTTP fetch -&gt; /api/v1 -&gt; Backend Javalin
+     o
+  -&gt; DemoRepository -&gt; datos en memoria del navegador
+</code></pre>
+<h2 id="2-arquitectura-y-tecnologias">2. Arquitectura y tecnologias</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Que es y para que se usa en CAPV EDU</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTML5</td>
+<td>Estructura de la pagina y de las plantillas por vista.</td>
+<td><code>frontend/index.html</code>, <code>frontend/views/</code></td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Apariencia, diseno responsive, tokens, tarjetas, tablas y dialogos.</td>
+<td><code>frontend/css/</code></td>
+</tr>
+<tr>
+<td>JavaScript ES Modules</td>
+<td>Logica del cliente organizada por modulos <code>import</code>/<code>export</code>.</td>
+<td><code>frontend/js/</code></td>
+</tr>
+<tr>
+<td>Material Web</td>
+<td>Componentes web como <code>md-dialog</code>, botones, campos y drawer.</td>
+<td><code>frontend/js/material.js</code></td>
+</tr>
+<tr>
+<td>Chart.js</td>
+<td>Graficas de reportes; se importa dinamicamente al abrir Reportes.</td>
+<td><code>frontend/js/modules/admin-controller.js</code></td>
+</tr>
+<tr>
+<td>Fetch API</td>
+<td>Solicitudes HTTP hacia la API.</td>
+<td><code>frontend/js/services/http-client.js</code></td>
+</tr>
+<tr>
+<td>sessionStorage</td>
+<td>Sesion temporal del usuario en la pestana.</td>
+<td><code>frontend/js/auth/session.js</code></td>
+</tr>
+</tbody></table>
+<p>No se encontro <code>package.json</code>, Vite, Webpack ni una configuracion de bundler dentro de <code>frontend/</code>. El proyecto se sirve como archivos estaticos y usa import maps CDN. Esta eleccion reduce configuracion para un proyecto academico; la desventaja es depender de recursos externos para Material Web y Chart.js.</p>
+<h2 id="3-archivos-importantes">3. Archivos importantes</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Responsabilidad, comunicacion e importancia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>frontend/index.html</code></td>
+<td>Documento raiz, import map, CSS y modulos iniciales. Sin el no existe punto de entrada.</td>
+</tr>
+<tr>
+<td><code>frontend/js/app.js</code></td>
+<td>Llama <code>startRouter()</code>. Sin el la pagina no interpreta rutas.</td>
+</tr>
+<tr>
+<td><code>frontend/js/router/router.js</code></td>
+<td>Lee <code>location.hash</code>, comprueba sesion/rol, carga plantilla y controller. Se comunica con <code>session.js</code>, <code>template-loader.js</code>, <code>shell.js</code> y <code>controllers.js</code>.</td>
+</tr>
+<tr>
+<td><code>frontend/js/router/routes.js</code></td>
+<td>Declara rutas, plantilla, rol y controlador; tambien define menus. Sin este archivo no hay mapa de navegacion.</td>
+</tr>
+<tr>
+<td><code>frontend/js/core/template-loader.js</code></td>
+<td>Descarga HTML de <code>views/</code> con <code>fetch</code> y <code>cache: no-store</code>. Sin el no se inyectan vistas.</td>
+</tr>
+<tr>
+<td><code>frontend/js/core/shell.js</code></td>
+<td>Construye drawer, barra superior, tema y cierre de sesion. Sin el las vistas privadas no tienen estructura comun.</td>
+</tr>
+<tr>
+<td><code>frontend/js/config.js</code></td>
+<td>Define modo demo, URL base de API, timeout y limites de archivos. Sin el la comunicacion no sabe que origen usar.</td>
+</tr>
+<tr>
+<td><code>frontend/js/services/http-client.js</code></td>
+<td>Agrega headers, Bearer token, timeout y transforma errores en <code>AppError</code>. Sin el cada modulo tendria que repetir HTTP y seguridad.</td>
+</tr>
+<tr>
+<td><code>frontend/js/auth/session.js</code></td>
+<td>Guarda, valida y elimina la sesion. Sin el no hay guardas de rutas del cliente.</td>
+</tr>
+<tr>
+<td><code>frontend/js/repositories/api-repository.js</code></td>
+<td>Adaptador que traduce operaciones de UI a endpoints REST. Sin el los controllers dependerian de URLs HTTP.</td>
+</tr>
+<tr>
+<td><code>frontend/js/repositories/demo-repository.js</code></td>
+<td>Datos en memoria para demostracion. No usa <code>fetch</code>; los cambios viven mientras la pestana existe.</td>
+</tr>
+<tr>
+<td><code>frontend/js/repositories/index.js</code></td>
+<td>Selecciona <code>DemoRepository</code> o <code>ApiRepository</code> y valida el contrato.</td>
+</tr>
+<tr>
+<td><code>frontend/js/modules/controllers.js</code></td>
+<td>Carga bajo demanda el controller de la ruta actual mediante <code>import()</code>. Evita descargar los controllers de los tres roles al iniciar.</td>
+</tr>
+<tr>
+<td><code>frontend/js/modules/*.js</code></td>
+<td>Controllers por dominio: publico, administrador, estudiante y docente. Conectan DOM, repository y componentes.</td>
+</tr>
+<tr>
+<td><code>frontend/js/components/*.js</code></td>
+<td>Dialogos, alertas, toasts, adaptador Material y vista previa de comprobantes reutilizables.</td>
+</tr>
+<tr>
+<td><code>frontend/css/tokens.css</code></td>
+<td>Colores, espaciados, radios y tokens Material. Sin el se pierde consistencia visual.</td>
+</tr>
+<tr>
+<td><code>frontend/css/layout.css</code></td>
+<td>Shell, menu, autenticacion y breakpoints.</td>
+</tr>
+<tr>
+<td><code>frontend/css/views/views.css</code></td>
+<td>Tablas, reportes, tarjetas y reglas responsive especificas de vistas.</td>
+</tr>
+</tbody></table>
+<h2 id="4-navegacion-y-vistas">4. Navegacion y vistas</h2>
+<p>El router usa hashes, por ejemplo <code>#/admin/inicio</code>. Al cargar una ruta privada verifica <code>getSession()</code> y el rol. Sin sesion redirige a <code>#/login</code>; con rol no permitido redirige a <code>#/acceso-denegado</code>; una ruta inexistente usa <code>#/404</code>.</p>
+<h3 id="mapa-de-modulos">Mapa de modulos</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Rutas principales</th>
+<th>Archivos participantes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Publico</td>
+<td>Login, registro, recuperacion</td>
+<td><code>views/auth/*</code>, <code>modules/public-controller.js</code>, <code>validators/common.js</code></td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Inicio, docentes, estudiantes, niveles/materias, paquetes, comprobantes, clases, calificaciones, reportes</td>
+<td><code>views/admin/*</code>, <code>modules/admin-controller.js</code></td>
+</tr>
+<tr>
+<td>Estudiante</td>
+<td>Inicio, paquetes, comprobante, clases, historial</td>
+<td><code>views/estudiante/*</code>, <code>modules/student-controller.js</code></td>
+</tr>
+<tr>
+<td>Docente</td>
+<td>Inicio, horarios, clases, control, historial</td>
+<td><code>views/docente/*</code>, <code>modules/teacher-controller.js</code></td>
+</tr>
+</tbody></table>
+<p>En una exposicion: "El router no permite que una pantalla administrativa se abra solo cambiando la URL; primero comprueba que exista una sesion y que el rol coincida. La seguridad definitiva, sin embargo, la aplica el backend".</p>
+<h2 id="5-modulos-funcionales">5. Modulos funcionales</h2>
+<h3 id="autenticacion">Autenticacion</h3>
+<p>Participan <code>login.html</code>, <code>registro.html</code>, <code>recuperar-contrasena.html</code>, <code>public-controller.js</code>, <code>validators/common.js</code>, <code>api-repository.js</code> y <code>session.js</code>.</p>
+<p>Flujo de login:</p>
+<pre><code class="hljs text">Formulario -&gt; validateLogin -&gt; repository.login
+-&gt; POST /auth/login -&gt; respuesta usuario/token
+-&gt; setSession -&gt; homeForRole -&gt; ruta privada
+</code></pre>
+<p>Se valida correo con expresion regular y contrasena de al menos ocho caracteres antes de procesar. Registro valida nombre, correo y contrasena; recuperacion valida formato de correo.</p>
+<h3 id="administracion">Administracion</h3>
+<p><code>admin-controller.js</code> concentra CRUD visual de docentes, estudiantes, niveles, materias y paquetes. Tambien revisa comprobantes, edita datos de transferencia, lista clases, muestra calificaciones y genera reportes con Chart.js.</p>
+<p>Ejemplos de endpoints consumidos: <code>GET /docentes</code>, <code>POST /docentes</code>, <code>GET /estudiantes</code>, <code>GET/POST /niveles</code>, <code>GET/POST /materias</code>, <code>GET/PATCH/DELETE /paquetes</code>, <code>GET /comprobantes</code>, <code>PATCH /comprobantes/{id}/revision</code>, <code>GET /reportes/resumen</code>.</p>
+<h3 id="estudiante">Estudiante</h3>
+<p><code>student-controller.js</code> muestra saldo, paquete y clase proxima; selecciona paquetes, sube comprobantes JPEG/PNG, reserva con nivel/materia/docente/horario, abre enlaces de reunion validos, permite calificar y muestra historial.</p>
+<p>Participan endpoints como <code>GET /estudiantes/me/dashboard</code>, <code>POST /estudiantes/me/compras</code>, <code>POST /estudiantes/me/comprobantes</code>, <code>GET /disponibilidades</code>, <code>POST /clases</code>, <code>GET /clases/me</code>, <code>POST /calificaciones</code> y <code>GET /usuarios/me/historial</code>.</p>
+<h3 id="docente">Docente</h3>
+<p><code>teacher-controller.js</code> administra disponibilidades, solicitudes de clase, enlace de reunion, inicio/finalizacion/no asistencia y el historial de clases impartidas.</p>
+<p>Endpoints usados: <code>GET/POST/DELETE /docentes/me/disponibilidades</code>, <code>GET /clases/me</code>, <code>PATCH /clases/{id}/estado</code>, <code>GET /docentes/me/clase-actual</code>, <code>POST /clases/{id}/iniciar</code>, <code>POST /clases/{id}/finalizar</code>.</p>
+<h3 id="modulos-recorrido-verificable">Modulos: recorrido verificable</h3>
+<table>
+<thead>
+<tr>
+<th>Modulo</th>
+<th>Archivos frontend</th>
+<th>Endpoint y respuesta que consume</th>
+<th>Flujo visible</th>
+<th>Implementacion backend relacionada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Login</td>
+<td><code>views/auth/login.html</code>, <code>public-controller.js</code>, <code>api-repository.js</code>, <code>session.js</code></td>
+<td><code>POST /auth/login</code>; token, expiracion y <code>usuario</code></td>
+<td>valida formulario, guarda <code>capv_edu:session</code> y redirige segun rol</td>
+<td><code>AuthController</code> -&gt; <code>AuthService</code> -&gt; <code>UserRepository</code>; <code>USUARIOS</code>, <code>ROLES</code>, <code>REFRESH_TOKENS</code></td>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td><code>views/admin/docentes.html</code>, <code>views/admin/estudiantes.html</code>, <code>admin-controller.js</code></td>
+<td><code>GET/POST/PATCH /docentes</code>, <code>GET/PATCH /estudiantes</code>, <code>PATCH /usuarios/{id}/estado</code></td>
+<td>lista, filtra en el navegador y abre dialogos para crear/editar/cambiar estado</td>
+<td><code>TeacherController</code>/<code>StudentController</code>/<code>UserAdminController</code>; <code>DOCENTES</code>, <code>ESTUDIANTES</code>, <code>USUARIOS</code></td>
+</tr>
+<tr>
+<td>Catalogo</td>
+<td><code>views/admin/niveles-materias.html</code>, <code>admin-controller.js</code></td>
+<td><code>GET/POST/DELETE /niveles</code>, <code>GET/POST/DELETE /materias</code></td>
+<td>crea o borra niveles/materias; la UI asigna niveles a una materia</td>
+<td><code>AcademicController</code> -&gt; <code>AcademicService</code> -&gt; <code>AcademicRepository</code>; <code>NIVELES_ACADEMICOS</code>, <code>MATERIAS</code>, <code>MATERIA_NIVEL</code></td>
+</tr>
+<tr>
+<td>Paquetes y pago</td>
+<td><code>views/estudiante/paquetes.html</code>, <code>views/estudiante/comprobante.html</code>, <code>student-controller.js</code></td>
+<td><code>GET /paquetes</code>, <code>POST /estudiantes/me/compras</code>, <code>POST /estudiantes/me/comprobantes</code></td>
+<td>selecciona paquete, muestra datos de transferencia y envia <code>archivo</code> multipart</td>
+<td><code>PackageController</code>/<code>ReceiptController</code>; <code>PAQUETES</code>, <code>COMPRAS</code>, <code>COMPROBANTES_PAGO</code>, <code>SALDOS_SESION</code></td>
+</tr>
+<tr>
+<td>Clases</td>
+<td><code>views/estudiante/clases.html</code>, <code>views/docente/clases.html</code>, <code>teacher-controller.js</code>, <code>student-controller.js</code></td>
+<td><code>POST /clases</code>, <code>GET /clases/me</code>, <code>PATCH /clases/{id}/estado</code></td>
+<td>alumno solicita; docente confirma/rechaza/cancela/no-asiste</td>
+<td><code>ReservationController</code> -&gt; <code>ReservationService</code> -&gt; <code>ReservationRepository</code>; <code>CLASES</code>, <code>DISPONIBILIDADES_DOCENTE</code>, <code>SALDOS_SESION</code></td>
+</tr>
+<tr>
+<td>Control y calificacion</td>
+<td><code>views/docente/control-clase.html</code>, <code>views/admin/calificaciones.html</code></td>
+<td><code>POST /clases/{id}/iniciar</code>, <code>/finalizar</code>, <code>POST /calificaciones</code></td>
+<td>docente inicia/finaliza; alumno califica clase completada</td>
+<td><code>SessionController</code>/<code>GradeController</code>; <code>CONTROLES_CLASE</code>, <code>MOVIMIENTOS_SALDO</code>, <code>CALIFICACIONES</code></td>
+</tr>
+</tbody></table>
+<p>Para una exposicion: "Cada pantalla llama a un repository; el repository traduce la accion a HTTP; el controller solo coordina interfaz, validacion y estado visual. La regla y la tabla final se resuelven en el backend".</p>
+<h2 id="6-api-token-y-seguridad">6. API, token y seguridad</h2>
+<h3 id="api-rest">API REST</h3>
+<p>Una API REST es una interfaz HTTP donde recursos se solicitan mediante rutas y verbos como GET, POST, PATCH y DELETE. El frontend no consulta MySQL directamente: llama a endpoints.</p>
+<p><code>ApiRepository</code> oculta las rutas HTTP. Por ejemplo:</p>
+<pre><code class="hljs js"><span class="hljs-keyword">async</span> <span class="hljs-title function_">login</span>(<span class="hljs-params">payload</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">userFromToken</span>(<span class="hljs-keyword">await</span> <span class="hljs-title function_">http</span>(<span class="hljs-string">"/auth/login"</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">"POST"</span>, <span class="hljs-attr">body</span>: <span class="hljs-title function_">json</span>(payload) }));
+}
+</code></pre>
+<h3 id="token-bearer">Token Bearer</h3>
+<p>Tras login, <code>setSession</code> guarda usuario, token y expiracion en <code>sessionStorage</code> bajo <code>capv_edu:session</code>. <code>http-client.js</code> agrega:</p>
+<pre><code class="hljs text">Authorization: Bearer &lt;token&gt;
+</code></pre>
+<p>Una respuesta 401 elimina la sesion y redirige a login. El frontend no verifica firma JWT; eso corresponde al backend.</p>
+<h3 id="timeout-y-errores">Timeout y errores</h3>
+<p>El timeout predeterminado es 10 segundos mediante <code>AbortController</code>. Respuestas no exitosas se convierten en <code>AppError</code> con codigo, mensaje, HTTP status y errores de campos. Esto evita que cada controller interprete errores de manera distinta.</p>
+<h3 id="validaciones-verificadas">Validaciones verificadas</h3>
+<ul>
+<li>Correo y contrasena: <code>validators/common.js</code>.</li>
+<li>Archivo: JPEG/PNG y maximo 5 MiB.</li>
+<li>Dialogos: usan <code>form.reportValidity()</code> y atributos <code>required</code>, <code>min</code>, <code>max</code>, <code>step</code>.</li>
+<li>Enlace de clase: Google Meet con patron de reunion o host Zoom antes de mostrar "Unirse a clase".</li>
+</ul>
+<h2 id="7-interfaz-accesibilidad-y-responsive">7. Interfaz, accesibilidad y responsive</h2>
+<p>El diseno usa tokens CSS, Roboto, colores Material, tarjetas y componentes Material Web. La adaptacion usa grids y breakpoints a 1024, 768, 700, 640, 480 y 360 px.</p>
+<ul>
+<li>En movil, el drawer se vuelve fijo y se abre desde un boton.</li>
+<li>Tablas <code>.table-responsive</code> se convierten en filas etiquetadas bajo 768 px; las tablas de datos de graficas conservan tabla desplazable.</li>
+<li>Reportes, formularios academicos y layouts divididos pasan a una columna en anchos reducidos.</li>
+<li>Dialogos apilan acciones en pantallas estrechas.</li>
+<li>Se incluyen <code>aria-live</code>, <code>aria-busy</code>, foco tras navegacion, enlace para saltar al contenido y regla de movimiento reducido.</li>
+</ul>
+<h2 id="8-carga-y-configuracion-verificable">8. Carga y configuracion verificable</h2>
+<p><code>config.js</code> concentra <code>API_BASE_URL</code>, <code>REQUEST_TIMEOUT_MS</code>, <code>IS_DEMO_MODE</code>, el limite de comprobante de 5 MiB y MIME permitidos. Tambien permite reemplazar valores con <code>window.CAPV_EDU_CONFIG</code>; no se encontro en el frontend un archivo que defina ese objeto global.</p>
+<p>Los controllers se importan al entrar a la ruta: <code>controllers.js</code> usa <code>import()</code> para cargar el modulo publico, administrador, estudiante o docente. El import map de <code>index.html</code> resuelve Material Web y Chart.js bajo <code>/npm/</code>; <code>Chart.js</code> se importa al abrir Reportes.</p>
+<p>No fue posible comprobar esta información dentro del código fuente del proyecto.</p>
+<h2 id="9-flujo-completo-clic-a-respuesta">9. Flujo completo: clic a respuesta</h2>
+<pre><code class="hljs text">1. Usuario pulsa "Ingresar".
+2. public-controller valida formato local.
+3. ApiRepository construye POST /auth/login.
+4. http-client agrega Content-Type y recibe JSON.
+5. Backend responde usuario, token y expiracion.
+6. session.js guarda la sesion temporal.
+7. router navega a la ruta inicial del rol.
+8. Controller solicita datos al repository.
+9. http-client agrega Authorization Bearer.
+10. Controller actualiza tarjetas, tabla o dialogo con DOM helpers.
+</code></pre>
+<h2 id="10-limites-comprobables">10. Limites comprobables</h2>
+<ul>
+<li>El <code>refreshToken</code> se mapea desde respuesta de login, pero no se encontro una solicitud frontend que lo use para renovar access tokens.</li>
+<li>DemoRepository no persiste en base de datos ni usa HTTP; sus datos son de memoria.</li>
+<li>No fue posible comprobar esta información dentro del código fuente del proyecto.</li>
+</ul>
+<h2 id="11-glosario">11. Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Termino</th>
+<th>Explicacion sencilla</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SPA</td>
+<td>Aplicacion que cambia vistas sin recargar todo el documento.</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Codigo que decide que vista mostrar para una ruta.</td>
+</tr>
+<tr>
+<td>Controller frontend</td>
+<td>Funcion que conecta una vista HTML con datos y eventos.</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>Capa que ofrece operaciones de datos sin exponer detalles HTTP al controller.</td>
+</tr>
+<tr>
+<td>API REST</td>
+<td>Interfaz HTTP organizada por recursos y verbos.</td>
+</tr>
+<tr>
+<td>DTO</td>
+<td>Estructura de datos enviada o recibida por la API.</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>Token firmado que identifica al usuario ante el backend.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Regla del navegador para permitir o bloquear origenes distintos.</td>
+</tr>
+<tr>
+<td>Fetch</td>
+<td>API nativa de navegador para solicitudes HTTP.</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>Red que entrega librerias como Material Web o Chart.js.</td>
+</tr>
+</tbody></table>
+<h2 id="12-50-preguntas-tecnicas-con-respuestas">12. 50 preguntas tecnicas con respuestas</h2>
+<ol>
+<li><strong>Que es la entrada del frontend?</strong> <code>index.html</code>.</li>
+<li><strong>Que inicia la aplicacion?</strong> <code>js/app.js</code> llama <code>startRouter()</code>.</li>
+<li><strong>Que tipo de rutas usa?</strong> Hash routes, por ejemplo <code>#/login</code>.</li>
+<li><strong>Que carga una plantilla?</strong> <code>template-loader.js</code> mediante fetch.</li>
+<li><strong>Como navega CAPV EDU?</strong> <code>router.js</code> lee y modifica <code>location.hash</code>, por ejemplo <code>#/login</code>.</li>
+<li><strong>Que protege una ruta privada?</strong> La guarda de sesion y rol del router.</li>
+<li><strong>Que protege realmente los datos?</strong> El backend; la guarda frontend solo mejora UX.</li>
+<li><strong>Donde se declara el menu?</strong> <code>router/routes.js</code>.</li>
+<li><strong>Que es un controller frontend?</strong> Codigo que responde a eventos y actualiza la vista.</li>
+<li><strong>Que controller maneja administracion?</strong> <code>admin-controller.js</code>.</li>
+<li><strong>Que controller maneja estudiante?</strong> <code>student-controller.js</code>.</li>
+<li><strong>Que controller maneja docente?</strong> <code>teacher-controller.js</code>.</li>
+<li><strong>Que es ApiRepository?</strong> Adaptador entre controllers y endpoints REST.</li>
+<li><strong>Que es DemoRepository?</strong> Adaptador con datos en memoria para demostracion.</li>
+<li><strong>Cuando se elige demo?</strong> Cuando <code>IS_DEMO_MODE</code> es verdadero.</li>
+<li><strong>Donde se define API_BASE_URL?</strong> <code>js/config.js</code>.</li>
+<li><strong>Que usa el cliente para HTTP?</strong> <code>fetch</code> dentro de <code>http-client.js</code>.</li>
+<li><strong>Que header identifica al usuario?</strong> <code>Authorization: Bearer token</code>.</li>
+<li><strong>Donde se guarda la sesion?</strong> En <code>sessionStorage</code>.</li>
+<li><strong>Por que no dura la sesion al cerrar pestana?</strong> <code>sessionStorage</code> es temporal por pestana/origen.</li>
+<li><strong>Que ocurre con HTTP 401?</strong> Se elimina sesion y se navega a login.</li>
+<li><strong>Que limita las solicitudes largas?</strong> <code>AbortController</code> con timeout de 10 segundos.</li>
+<li><strong>Que es AppError?</strong> Error normalizado para UI.</li>
+<li><strong>Como se valida correo?</strong> Con expresion regular en <code>validators/common.js</code>.</li>
+<li><strong>Como se valida comprobante?</strong> MIME JPEG/PNG y tamano maximo.</li>
+<li><strong>Que componente muestra alertas?</strong> <code>notifications.js</code>.</li>
+<li><strong>Que componente confirma acciones peligrosas?</strong> <code>dialog.js</code>.</li>
+<li><strong>Que componente genera formularios de dialogo?</strong> <code>form-dialog.js</code>.</li>
+<li><strong>Que muestra un comprobante?</strong> <code>receipt-image-preview.js</code> usando Blob.</li>
+<li><strong>Que libreria crea graficas?</strong> Chart.js.</li>
+<li><strong>Cuando se carga Chart.js?</strong> Al inicializar Reportes mediante <code>import("chart.js")</code>.</li>
+<li><strong>Que tecnologia da componentes Material?</strong> Material Web Components.</li>
+<li><strong>Que hace material-adapter?</strong> Convierte controles compatibles a componentes Material.</li>
+<li><strong>Donde estan los colores globales?</strong> <code>css/tokens.css</code>.</li>
+<li><strong>Que archivo organiza el layout?</strong> <code>css/layout.css</code>.</li>
+<li><strong>Que archivo adapta tablas y reportes?</strong> <code>css/views/views.css</code>.</li>
+<li><strong>Que ocurre bajo 768px con tablas?</strong> Se apilan con etiquetas, salvo datos de grafica.</li>
+<li><strong>Que ocurre bajo 700px con navegacion?</strong> El drawer pasa a modo movil.</li>
+<li><strong>Que recurso permite saltar contenido repetido?</strong> <code>.skip-link</code>.</li>
+<li><strong>Que atributo anuncia mensajes a lectores?</strong> <code>aria-live</code>.</li>
+<li><strong>Que atributo indica carga?</strong> <code>aria-busy</code>.</li>
+<li><strong>Como se abre una reunion?</strong> Solo con URL Meet o Zoom valida.</li>
+<li><strong>Que endpoint inicia login?</strong> <code>POST /auth/login</code>.</li>
+<li><strong>Que endpoint obtiene paquetes?</strong> <code>GET /paquetes</code>.</li>
+<li><strong>Que endpoint crea una clase?</strong> <code>POST /clases</code>.</li>
+<li><strong>Que endpoint crea una calificacion?</strong> <code>POST /calificaciones</code>.</li>
+<li><strong>Que endpoint carga comprobante?</strong> <code>POST /estudiantes/me/comprobantes</code>.</li>
+<li><strong>El frontend consulta MySQL?</strong> No; consume API REST.</li>
+<li><strong>Que no se comprobo sobre la ejecucion?</strong> No fue posible comprobar esta información dentro del código fuente del proyecto.</li>
+<li><strong>Como explicarlo en exposicion?</strong> "La SPA separa vistas, controllers y repositories; el repository consume la API y el backend valida seguridad y datos".</li>
+</ol>
+
+	
+
+</body></html>

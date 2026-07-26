@@ -1,0 +1,91 @@
+<section class="stack">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <h1>Reportes</h1>
+      <p>Demanda, paquetes y desempeño docente en el periodo seleccionado.</p>
+    </div>
+  </header>
+  <div id="view-alert" aria-live="polite"></div>
+  <md-outlined-card class="card report-filter-card">
+    <form id="report-filter" class="report-filter">
+      <div class="field"><label for="report-from">Desde</label><input class="native-date" id="report-from" name="desde"
+          type="date" required></div>
+      <div class="field"><label for="report-to">Hasta</label><input class="native-date" id="report-to" name="hasta"
+          type="date" required></div>
+      <md-filled-button class="btn btn-primary" type="submit">Actualizar reportes</md-filled-button>
+    </form>
+  </md-outlined-card>
+  <div class="grid hero-metrics" id="report-metrics" aria-busy="true"></div>
+
+  <section class="report-section" aria-labelledby="demand-report-title">
+    <div class="report-section-heading">
+      <div>
+        <p class="eyebrow">Demanda</p>
+        <h2 id="demand-report-title">Qué clases buscan los estudiantes</h2>
+      </div>
+    </div>
+    <div class="report-chart-grid">
+      <md-outlined-card class="card report-chart-card report-chart-wide">
+        <h3>Clases por materia</h3>
+        <div class="chart-slot chart-slot-tall" id="subject-demand-chart"></div>
+      </md-outlined-card>
+      <md-outlined-card class="card report-chart-card">
+        <h3>Distribución por nivel</h3>
+        <div class="chart-slot" id="level-demand-chart"></div>
+      </md-outlined-card>
+      <md-outlined-card class="card report-chart-card">
+        <h3>Horarios más solicitados</h3>
+        <div class="chart-slot" id="schedule-demand-chart"></div>
+      </md-outlined-card>
+    </div>
+  </section>
+
+  <section class="report-section" aria-labelledby="package-report-title">
+    <div class="report-section-heading">
+      <div>
+        <p class="eyebrow">Paquetes</p>
+        <h2 id="package-report-title">Paquetes más seleccionados</h2>
+      </div>
+    </div>
+    <div class="report-chart-grid">
+      <md-outlined-card class="card report-chart-card report-chart-wide">
+        <h3>Compras aprobadas por paquete</h3>
+        <div class="chart-slot" id="package-approved-chart"></div>
+      </md-outlined-card>
+    </div>
+  </section>
+
+  <section class="report-section" aria-labelledby="teacher-report-title">
+    <div class="report-section-heading">
+      <div>
+        <p class="eyebrow">Docentes</p>
+        <h2 id="teacher-report-title">Actividad y valoración</h2>
+      </div>
+    </div>
+    <div class="report-chart-grid">
+      <md-outlined-card class="card report-chart-card report-chart-wide">
+        <h3>Clases completadas</h3>
+        <div class="chart-slot chart-slot-tall" id="teacher-classes-chart"></div>
+      </md-outlined-card>
+      <md-outlined-card class="card report-chart-card report-chart-wide">
+        <h3>Calificación promedio</h3>
+        <div class="chart-slot" id="teacher-rating-chart"></div>
+      </md-outlined-card>
+    </div>
+  </section>
+
+  <section class="report-section" aria-labelledby="completion-report-title">
+    <div class="report-section-heading">
+      <div>
+        <p class="eyebrow">Resultado</p>
+        <h2 id="completion-report-title">Tasa de finalización</h2>
+      </div>
+    </div>
+    <div class="report-chart-grid">
+      <md-outlined-card class="card report-chart-card report-chart-wide">
+        <h3>Resultados de clase</h3>
+        <div class="chart-slot" id="completion-chart"></div>
+      </md-outlined-card>
+    </div>
+  </section>
+</section>

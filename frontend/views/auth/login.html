@@ -1,0 +1,36 @@
+<div class="auth-layout">
+  <section class="auth-brand" aria-label="Presentación">
+    <div class="brand">
+      <img src="./assets/images/logo.jpg" alt="CAPV EDU" class="brand-logo">
+      <span class="brand-name">Capv Edu</span>
+    </div>
+    <div class="stack-sm">
+      <p class="auth-brand-title">Centro Académico Online</p>
+      <p>Asesorías personalizadas, paquetes y clases en una experiencia clara.</p>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <md-outlined-card class="card auth-card stack">
+      <div class="stack-sm">
+        <h1>Iniciar sesión</h1>
+        <p>Accede a tu cuenta de CAPV EDU.</p>
+      </div>
+      <p class="demo-access" id="demo-access" hidden><strong>Modo demostración:</strong> usa <code>admin@capvedu.demo</code>, <code>docente@capvedu.demo</code> o <code>estudiante@capvedu.demo</code> con contraseña <code>Demo2026!</code>.</p>
+      <div id="view-alert" aria-live="polite"></div>
+      <form id="login-form" class="stack" novalidate>
+        <div class="field">
+          <label for="login-email">Correo</label>
+          <input class="input native-auth-input" id="login-email" name="correo" type="email" autocomplete="username" required aria-describedby="login-email-error">
+          <span class="field-error" id="login-email-error"></span>
+        </div>
+        <div class="field">
+          <label for="login-password">Contraseña</label>
+          <input class="input native-auth-input" id="login-password" name="contrasena" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+          <span class="field-error" id="login-password-error"></span>
+        </div>
+        <p>¿Aún no tienes cuenta? <a href="#/registro">Regístrate</a></p>
+        <button class="btn btn-primary native-auth-button" type="submit">Ingresar</button>
+      </form>
+    </md-outlined-card>
+  </section>
+</div>

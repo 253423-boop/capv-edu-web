@@ -1,0 +1,15 @@
+<section class="stack">
+  <header class="page-header">
+    <div class="page-header-copy"><h1>Datos bancarios</h1><p>Actualiza los datos de transferencia que se muestran a los estudiantes.</p></div>
+  </header>
+  <div id="view-alert" aria-live="polite"></div>
+  <md-outlined-card class="card transfer-data-card">
+    <form id="transfer-data-form" class="transfer-data-form">
+      <md-outlined-text-field class="input" id="transfer-banco" name="banco" label="Banco" required></md-outlined-text-field>
+      <md-outlined-text-field class="input" id="transfer-titular" name="titular" label="Titular de la cuenta" required></md-outlined-text-field>
+      <md-outlined-text-field class="input" id="transfer-cuenta" name="cuenta" label="Número de cuenta" inputmode="numeric" required></md-outlined-text-field>
+      <md-outlined-text-field class="input" id="transfer-clabe" name="clabe" label="Cuenta CLABE" inputmode="numeric" required></md-outlined-text-field>
+      <md-filled-button class="btn btn-primary" id="transfer-data-submit" type="submit">Guardar datos bancarios</md-filled-button>
+    </form>
+  </md-outlined-card>
+</section>

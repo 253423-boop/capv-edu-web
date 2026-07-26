@@ -1,0 +1,16 @@
+﻿<section class="stack">
+<header class="page-header">
+  <div class="page-header-copy"><h1>Niveles y materias</h1><p>Agrega, consulta y relaciona el catálogo académico.</p></div>
+
+</header>
+<div id="view-alert" aria-live="polite"></div>
+<div class="academic-layout">
+<md-outlined-card class="card stack academic-card"><h2>Agregar al catálogo</h2>
+<div class="split academic-create-grid">
+<form id="level-form" class="academic-form" novalidate><label class="sr-only" for="level-name">Nuevo nivel</label><md-outlined-text-field class="input" id="level-name" name="nombre" label="Nuevo nivel" required aria-describedby="level-name-error"></md-outlined-text-field><md-filled-button class="btn btn-primary" type="submit">Agregar</md-filled-button><span class="field-error full-width" id="level-name-error"></span></form>
+<form id="subject-form" class="academic-form" novalidate><label class="sr-only" for="subject-name">Nueva materia</label><md-outlined-text-field class="input" id="subject-name" name="nombre" label="Nueva materia" required aria-describedby="subject-name-error"></md-outlined-text-field><md-filled-button class="btn btn-primary" type="submit">Agregar o asignar</md-filled-button><span class="field-error full-width" id="subject-name-error"></span><fieldset class="full-width" aria-describedby="subject-levels-error"><legend>Asignar a niveles</legend><div class="cluster" id="subject-level-options"></div><span class="field-error" id="subject-levels-error"></span></fieldset></form>
+</div></md-outlined-card>
+<md-outlined-card class="card stack academic-card academic-tree-card"><div class="stack-sm"><h2>Niveles académicos</h2><p class="muted">Cada nivel muestra las materias que tiene asignadas.</p></div>
+<div class="academic-tree" id="level-list" role="tree" aria-busy="true"></div><div class="empty-state" id="level-empty" hidden><p>No hay niveles registrados.</p></div></md-outlined-card>
+</div>
+</section>

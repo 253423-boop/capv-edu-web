@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Codigo QR - CAPV EDU</title>
+  <style>
+    @page { size: A4; margin: 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #16335d;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid #2864d7;
+      border-radius: 18px;
+      padding: 20mm;
+    }
+    h1 { margin: 0; font-size: 30pt; }
+    p { margin: 10mm 0 0; font-size: 15pt; }
+    img { width: 130mm; height: 130mm; margin: 14mm 0 4mm; }
+    .url { color: #1c53b8; font-size: 13pt; font-weight: bold; }
+    .note { color: #4d607a; font-size: 11pt; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CAPV EDU</h1>
+    <p>Escanea el codigo QR para acceder a la plataforma.</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&amp;format=png&amp;data=http%3A%2F%2F34.192.66.135" alt="Codigo QR para CAPV EDU">
+    <p class="url">http://34.192.66.135</p>
+    <p class="note">Asesorias en linea</p>
+  </main>
+</body>
+</html>

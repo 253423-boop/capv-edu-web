@@ -1,0 +1,10 @@
+﻿<section class="stack">
+<header class="page-header">
+  <div class="page-header-copy"><h1>Horario y disponibilidad</h1><p>Publica bloques futuros y consulta tus horarios.</p></div>
+
+</header>
+<div id="view-alert" aria-live="polite"></div>
+<div class="split"><md-outlined-card class="card stack"><h2>Agregar horario</h2>
+<form id="availability-form" class="stack" novalidate><div class="field"><label for="availability-date">Fecha</label><input class="native-date" id="availability-date" name="fecha" type="date" required></div><div class="grid"><div class="field"><label for="availability-start">Hora de inicio</label><input class="native-date native-time" id="availability-start" name="inicio" type="time" step="900" required></div><div class="field"><label for="availability-end">Hora final</label><input class="native-date native-time" id="availability-end" name="fin" type="time" step="900" required></div></div><md-filled-button class="btn btn-primary" type="submit">Agregar horario</md-filled-button></form></md-outlined-card>
+<md-outlined-card class="card stack"><h2>Mis horarios disponibles</h2><div id="availability-list" aria-busy="true"></div><div class="empty-state" id="availability-empty" hidden><p>No hay bloques publicados.</p></div></md-outlined-card></div>
+</section>
