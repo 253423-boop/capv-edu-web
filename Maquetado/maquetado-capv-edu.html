@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Maquetado de CAPV EDU</title>
+  <style>
+    @page { size: letter; margin: 0.65in; }
+    * { box-sizing: border-box; }
+    body { color: #0f172a; font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+    h1 { color: #1e40af; font-size: 26pt; margin: 0 0 8px; text-align: center; }
+    h2 { border-bottom: 2px solid #2563eb; break-after: avoid-page; color: #1e40af; font-size: 15pt; margin: 24px 0 10px; padding-bottom: 4px; }
+    h3 { color: #0f172a; font-size: 12pt; margin: 14px 0 6px; }
+    p { margin: 0 0 10px; text-align: justify; }
+    ul { margin: 6px 0 12px; padding-left: 24px; }
+    li { margin: 4px 0; }
+    .cover { align-items: center; display: flex; flex-direction: column; justify-content: center; min-height: 9.2in; text-align: center; }
+    .cover h1 { font-size: 30pt; max-width: 7in; }
+    .cover p { color: #475569; font-size: 14pt; max-width: 6.4in; text-align: center; }
+    .chip { background: #eaf2ff; border-radius: 999px; color: #1e40af; display: inline-block; font-size: 10pt; font-weight: bold; margin: 12px 4px 0; padding: 5px 12px; }
+    .break { break-before: page; page-break-before: always; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+    .card { background: #f8fbff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .color { align-items: center; display: flex; gap: 10px; margin: 8px 0; }
+    .swatch { border: 1px solid #cbd5e1; border-radius: 8px; height: 30px; width: 46px; }
+    .wireframe { display: grid; gap: 8px; grid-template-columns: 28% 1fr; min-height: 220px; }
+    .drawer { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
+    .main { display: grid; gap: 8px; grid-template-rows: 48px 1fr; }
+    .topbar { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
+    .content { background: #f4f8ff; border: 1px dashed #93c5fd; border-radius: 10px; padding: 18px; }
+    .blocks { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+    .block { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); min-height: 70px; padding: 10px; }
+    figure { break-inside: avoid; margin: 16px 0 20px; page-break-inside: avoid; }
+    img { border: 1px solid #cbd5e1; display: block; height: auto; max-width: 100%; width: 100%; }
+    figcaption { color: #64748b; font-size: 9pt; font-style: italic; margin-top: 5px; text-align: center; }
+    .note { background: #e0f2fe; border-left: 4px solid #0ea5e9; margin: 12px 0; padding: 12px 14px; }
+    @media print { .grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <h1>Maquetado de CAPV EDU</h1>
+    <p>Documento visual del frontend para la plataforma de asesorías académicas en línea.</p>
+    <div>
+      <span class="chip">Interfaz web</span>
+      <span class="chip">Diseño responsive</span>
+      <span class="chip">SPA por roles</span>
+    </div>
+  </section>
+
+  <section class="break">
+    <h2>1. Propósito del maquetado</h2>
+    <p>El maquetado de CAPV EDU organiza la interfaz para que administradores, docentes y estudiantes puedan navegar de forma clara. La aplicación utiliza vistas HTML, estilos CSS y componentes Material Web. La estructura separa las pantallas públicas de autenticación de los paneles privados por rol.</p>
+
+    <h2>2. Estructura de pantallas</h2>
+    <div class="wireframe">
+      <div class="drawer">
+        <strong>Menú lateral</strong>
+        <p>Logo CAPV EDU<br>Inicio<br>Módulos del rol<br>Cerrar sesión</p>
+      </div>
+      <div class="main">
+        <div class="topbar"><strong>Barra superior</strong>: menú móvil, perfil y acciones de sesión.</div>
+        <div class="content">
+          <strong>Área principal de contenido</strong>
+          <div class="blocks">
+            <div class="block">Tarjetas de resumen</div>
+            <div class="block">Formularios y acciones</div>
+            <div class="block">Tablas, clases y reportes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Las pantallas públicas muestran una composición de dos columnas: panel informativo a la izquierda y formulario de acceso a la derecha. En dispositivos pequeños se reorganizan en una sola columna.</div>
+
+    <h2>3. Guía visual</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Paleta</h3>
+        <div class="color"><span class="swatch" style="background:#2563eb"></span>Primario: #2563EB</div>
+        <div class="color"><span class="swatch" style="background:#0ea5e9"></span>Secundario: #0EA5E9</div>
+        <div class="color"><span class="swatch" style="background:#f4f8ff"></span>Fondo: #F4F8FF</div>
+        <div class="color"><span class="swatch" style="background:#0f172a"></span>Texto: #0F172A</div>
+      </div>
+      <div class="card">
+        <h3>Tipografía y espacios</h3>
+        <p>Se utiliza Roboto con alternativas Inter y fuentes del sistema. Los espacios siguen una escala de 4, 8, 12, 16, 20, 24, 32, 40 y 48 px.</p>
+      </div>
+      <div class="card">
+        <h3>Componentes</h3>
+        <p>Botones primarios, campos de formulario, tarjetas, tablas responsivas, diálogos, alertas y gráficas mantienen radios de 8, 12 y 16 px.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="break">
+    <h2>4. Diseño responsive y accesibilidad</h2>
+    <ul>
+      <li>En escritorio, el menú lateral permanece visible y el contenido usa el espacio disponible.</li>
+      <li>En tableta y celular, el menú se abre mediante un botón y las columnas se apilan.</li>
+      <li>Las tablas se adaptan a filas etiquetadas o conservan desplazamiento horizontal cuando es necesario.</li>
+      <li>Los formularios, reportes y diálogos se muestran en una sola columna en anchos reducidos.</li>
+      <li>La interfaz incluye foco visible, mensajes con <code>aria-live</code>, enlace para saltar al contenido y compatibilidad con movimiento reducido.</li>
+    </ul>
+
+    <h2>5. Capturas de pantallas públicas</h2>
+    <figure>
+      <img src="capturas/login.png" alt="Pantalla de inicio de sesión de CAPV EDU">
+      <figcaption>Figura 1. Maquetado de inicio de sesión: panel institucional, logo y formulario de acceso.</figcaption>
+    </figure>
+  </section>
+
+  <section class="break">
+    <h2>6. Registro y recuperación de contraseña</h2>
+    <figure>
+      <img src="capturas/registro.png" alt="Pantalla de registro de CAPV EDU">
+      <figcaption>Figura 2. Maquetado del registro de estudiante.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/recuperacion.png" alt="Pantalla de recuperación de contraseña de CAPV EDU">
+      <figcaption>Figura 3. Maquetado de recuperación de contraseña.</figcaption>
+    </figure>
+
+    <h2>7. Archivos que implementan el diseño</h2>
+    <ul>
+      <li><code>frontend/css/tokens.css</code>: paleta, tipografía, espaciado, radios y sombras.</li>
+      <li><code>frontend/css/layout.css</code>: shell, menú lateral, barra superior, autenticación y breakpoints.</li>
+      <li><code>frontend/css/views/views.css</code>: tarjetas, tablas, formularios, reportes y estilos por vista.</li>
+      <li><code>frontend/views/</code>: plantillas HTML de autenticación, administrador, estudiante y docente.</li>
+    </ul>
+  </section>
+</body>
+</html>
